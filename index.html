@@ -1,149 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06070b" />
-    <title>Portfolio</title>
-
-    <!-- Webfont fallback matching macOS SF Pro Display / SF Pro Text & SF Mono -->
+    <meta name="theme-color" content="#05060a" />
+    <title>Vignesh Sakthivel — B.Tech IT Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-
-    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <!-- Animated shifting multiverse aurora mesh backdrop -->
-    <div class="aurora-bg" aria-hidden="true">
-      <div class="aurora-orb aurora-orb-1"></div>
-      <div class="aurora-orb aurora-orb-2"></div>
-      <div class="aurora-orb aurora-orb-3"></div>
-    </div>
-
-    <!-- Live multi-mode Canvas power-FX layer (reactor, lightning, mandala, kinetic, photon, aurora) -->
-    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
-
-    <!-- Cinematic dark-metal aperture intro (< 1.5s; skipped for reduced motion) -->
-    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
-      <div class="intro-shutter intro-shutter-top"></div>
-      <div class="intro-shutter intro-shutter-bottom"></div>
-      <div class="intro-center">
-        <div class="intro-line"></div>
-        <p id="intro-stamp" class="intro-stamp"></p>
-        <h1 id="intro-title" class="intro-title"></h1>
-        <p id="intro-subtitle" class="intro-subtitle"></p>
-        <div class="intro-line intro-line-bottom"></div>
-      </div>
-    </div>
-
-    <!-- Minimal top metallic scroll progress hairline -->
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
-    </div>
-
-    <!-- Translucent macOS-style sticky navigation -->
-    <header id="site-header" class="site-header">
-      <div class="header-inner">
-        <a id="brand-link" class="brand-link" href="#hero" aria-label="Home">
-          <span id="brand-mark" class="brand-mark" aria-hidden="true"></span>
-          <span id="brand-text" class="brand-text"></span>
-        </a>
-
-        <button
-          id="nav-toggle"
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nav-links"
-          aria-label="Toggle navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-          <ul id="nav-links" class="nav-links"></ul>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Dynamically rendered sections from content.js -->
-    <main id="main-content" class="main-content"></main>
-
-    <!-- Floating Interactive 6-Gem & 13-Theme Power Dock -->
-    <aside id="theme-dock" class="theme-dock" aria-label="Theme and power effect switcher">
-      <div id="theme-panel" class="theme-panel" hidden>
-        <div class="theme-panel-head">
-          <span>Power Themes &amp; Gems (13)</span>
-          <button id="theme-auto-btn" class="theme-auto-btn is-active" type="button">
-            Auto-Scroll
-          </button>
-        </div>
-        <div id="theme-grid" class="theme-grid"></div>
-      </div>
-      <div class="theme-dock-bar">
-        <div id="gem-quick-bar" class="gem-quick-bar"></div>
-        <button
-          id="theme-toggle-btn"
-          class="theme-toggle-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="theme-panel"
-          title="Open all 13 power themes"
-        >
-          <span id="active-theme-label">Arc Core</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
-            <polyline points="18 15 12 9 6 15" />
-          </svg>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Dynamic footer -->
-    <footer id="site-footer" class="site-footer">
-      <div id="footer-inner" class="footer-inner"></div>
-    </footer>
-
-    <!-- Lightbox modal for gallery items -->
-    <div id="lightbox" class="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true">
-      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">
-        ×
-      </button>
-      <div class="lightbox-body">
-        <div id="lightbox-media" class="lightbox-media"></div>
-        <div class="lightbox-meta">
-          <h3 id="lightbox-title" class="lightbox-title"></h3>
-          <p id="lightbox-desc" class="lightbox-desc"></p>
-          <a
-            id="lightbox-link"
-            class="btn btn-primary"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            hidden
-            >Open Resource</a
-          >
-        </div>
-      </div>
-    </div>
-
-    <noscript>
-      <div class="noscript-banner">
-        Please enable JavaScript to view this portfolio.
-      </div>
-    </noscript>
-
-    <!-- GSAP + ScrollTrigger CDN (graceful fallback if unavailable) -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-
-    <!-- Data first, then dynamic renderer & multiverse power FX engine -->
-    <script src="content.js" defer></script>
-    <script src="script.js" defer></script>
+  <body class="bg-[#05060a] text-[#f5f5f7] antialiased selection:bg-white/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,48 +1,22 @@
+import type { PortfolioData } from "../types/portfolio";
+
 /**
  * ============================================================================
- *  DYNAMIC PORTFOLIO DATA  —  content.js
+ *  SINGLE SOURCE OF TRUTH — src/data/portfolioData.ts
  * ============================================================================
- *  ALL personal info, sections, links, projects, 13 multiverse color themes
- *  (7 heroic power themes + 6 cosmic gem themes), and background silhouettes
- *  live here. Nothing personal is hard-coded in index.html.
+ *  ALL personal content, links, projects, 13 multiverse color themes
+ *  (7 power-inspired themes + 6 cosmic gem colors), and future-ready sections
+ *  live here. Nothing personal is hard-coded in components or index.html.
  *
- *  HOW IT GROWS:
- *  - Add or reorder objects inside `sections` -> navigation, colors,
- *    power animations, symbols, and scroll reveals update automatically.
- *  - Set `visible: false` to hide any section without deleting its data.
- *  - Empty fields, missing URLs, or empty sections are hidden automatically.
- *  - Supported section types:
- *      "hero" | "text" | "timeline" | "cards" | "badges" |
- *      "gallery" | "links" | "contact"
- *
- *  EXAMPLE 1 — ADDING A NEW PROJECT (inside "projects" -> `items`):
- *  {
- *    title: "My New Project",
- *    date: "Jan 2027",
- *    subtitle: "Backend API Service",
- *    description: "Short summary of what the project solves.",
- *    tags: ["Java", "Spring Boot", "PostgreSQL"],
- *    links: [{ label: "View Repository", url: "https://github.com/Vigneshsakthivel07/My-New-Project", icon: "github" }],
- *    highlight: "Featured"
- *  }
- *
- *  EXAMPLE 2 — ADDING A NEW SECTION (anywhere inside `sections`):
- *  {
- *    id: "workshops",
- *    navLabel: "Workshops",
- *    kicker: "11 • Training",
- *    title: "Workshops",
- *    subtitle: "Hands-on technical labs attended.",
- *    type: "timeline",
- *    theme: "space",
- *    silhouette: "architect",
- *    visible: true,
- *    items: []
- *  }
+ *  HOW TO GROW:
+ *  - Add a new project inside the "projects" section's `items` array.
+ *  - Add a new section anywhere inside `sections` (nav, colors, symbols,
+ *    and Framer Motion scroll reveals apply automatically).
+ *  - Toggle `visible: false` -> `true` on any future-ready section.
  * ============================================================================
  */
 
-window.PORTFOLIO_DATA = {
+export const portfolioData: PortfolioData = {
   meta: {
     siteTitle: "Vignesh Sakthivel — B.Tech IT Portfolio",
     brandName: "Vignesh Sakthivel",
@@ -50,157 +24,166 @@ window.PORTFOLIO_DATA = {
     introStamp: "B.TECH INFORMATION TECHNOLOGY",
     introTitle: "Vignesh Sakthivel",
     introSubtitle: "Software Developer • Java • Cloud • AI/ML",
-    footerTagline: "Software Developer Portfolio • 13 dynamic themes & live power effects.",
+    footerTagline: "React • TypeScript • Tailwind • Framer Motion",
     copyrightName: "Vignesh Sakthivel",
     defaultShowMoreCount: 6,
   },
 
   /**
    * 13 Dynamic Color & Power-FX Themes:
-   * - 7 Heroic Power-Inspired Themes (original geometric symbols & animations)
-   * - 6 Cosmic Infinity-Gem Color Themes
-   * `fx` selects the live Canvas animation mode:
-   *   "reactor" | "aurora" | "lightning" | "kinetic" | "mandala" | "photon" | "steel" | "gems"
+   *  - 7 Heroic Power Themes (original geometric symbols & Canvas FX)
+   *  - 6 Cosmic Infinity-Gem Color Themes
    */
-  themePresets: {
-    // --- 7 Heroic Power Themes ---
+  themes: {
     reactor: {
+      key: "reactor",
       name: "Arc Core",
       group: "Power",
       from: "#dc2626",
       to: "#f59e0b",
       mid: "#fbbf24",
-      glow: "rgba(245, 158, 11, 0.38)",
+      glow: "rgba(245, 158, 11, 0.42)",
       fx: "reactor",
       symbol: "reactor",
     },
     trickster: {
+      key: "trickster",
       name: "Emerald Mist",
       group: "Power",
       from: "#047857",
       to: "#84cc16",
       mid: "#10b981",
-      glow: "rgba(16, 185, 129, 0.38)",
+      glow: "rgba(16, 185, 129, 0.4)",
       fx: "aurora",
       symbol: "horns",
     },
     storm: {
+      key: "storm",
       name: "Storm Bolt",
       group: "Power",
       from: "#0284c7",
       to: "#38bdf8",
       mid: "#e0f2fe",
-      glow: "rgba(56, 189, 248, 0.42)",
+      glow: "rgba(56, 189, 248, 0.44)",
       fx: "lightning",
       symbol: "bolt",
     },
     panther: {
+      key: "panther",
       name: "Kinetic Violet",
       group: "Power",
       from: "#6d28d9",
       to: "#c084fc",
       mid: "#a855f7",
-      glow: "rgba(168, 85, 247, 0.4)",
+      glow: "rgba(168, 85, 247, 0.42)",
       fx: "kinetic",
       symbol: "kinetic",
     },
     mystic: {
+      key: "mystic",
       name: "Eldritch Gold",
       group: "Power",
       from: "#ea580c",
       to: "#facc15",
       mid: "#fb923c",
-      glow: "rgba(251, 146, 60, 0.4)",
+      glow: "rgba(251, 146, 60, 0.42)",
       fx: "mandala",
       symbol: "mandala",
     },
     photon: {
+      key: "photon",
       name: "Photon Flare",
       group: "Power",
       from: "#e11d48",
       to: "#38bdf8",
       mid: "#f59e0b",
-      glow: "rgba(225, 29, 72, 0.38)",
+      glow: "rgba(225, 29, 72, 0.4)",
       fx: "photon",
       symbol: "starburst",
     },
     vanguard: {
+      key: "vanguard",
       name: "Valor Steel",
       group: "Power",
       from: "#1d4ed8",
       to: "#ef4444",
       mid: "#cbd5e1",
-      glow: "rgba(59, 130, 246, 0.38)",
+      glow: "rgba(59, 130, 246, 0.4)",
       fx: "steel",
       symbol: "starshield",
     },
 
-    // --- 6 Cosmic Infinity-Gem Color Themes ---
+    // 6 Cosmic Gem Color Themes
     space: {
+      key: "space",
       name: "Space Blue",
       group: "Gem",
       from: "#1d4ed8",
       to: "#38bdf8",
       mid: "#60a5fa",
-      glow: "rgba(56, 189, 248, 0.44)",
+      glow: "rgba(56, 189, 248, 0.46)",
       fx: "photon",
       symbol: "gem",
     },
     mind: {
+      key: "mind",
       name: "Mind Gold",
       group: "Gem",
       from: "#ca8a04",
       to: "#fef08a",
       mid: "#facc15",
-      glow: "rgba(250, 204, 21, 0.42)",
+      glow: "rgba(250, 204, 21, 0.44)",
       fx: "mandala",
       symbol: "gem",
     },
     reality: {
+      key: "reality",
       name: "Reality Crimson",
       group: "Gem",
       from: "#b91c1c",
       to: "#fb7185",
       mid: "#ef4444",
-      glow: "rgba(239, 68, 68, 0.44)",
+      glow: "rgba(239, 68, 68, 0.46)",
       fx: "kinetic",
       symbol: "gem",
     },
     power: {
+      key: "power",
       name: "Power Violet",
       group: "Gem",
       from: "#7e22ce",
       to: "#e879f9",
       mid: "#a855f7",
-      glow: "rgba(192, 132, 252, 0.44)",
+      glow: "rgba(192, 132, 252, 0.46)",
       fx: "lightning",
       symbol: "gem",
     },
     time: {
+      key: "time",
       name: "Time Emerald",
       group: "Gem",
       from: "#047857",
       to: "#34d399",
       mid: "#10b981",
-      glow: "rgba(52, 211, 153, 0.42)",
+      glow: "rgba(52, 211, 153, 0.44)",
       fx: "mandala",
       symbol: "gem",
     },
     soul: {
+      key: "soul",
       name: "Soul Amber",
       group: "Gem",
       from: "#c2410c",
       to: "#fbbf24",
       mid: "#f97316",
-      glow: "rgba(249, 115, 22, 0.44)",
+      glow: "rgba(249, 115, 22, 0.46)",
       fx: "aurora",
       symbol: "gem",
     },
   },
 
-  /**
-   * Ordered list of portfolio sections.
-   */
+  gemKeys: ["space", "mind", "reality", "power", "time", "soul"],
+
   sections: [
     {
       id: "hero",
@@ -223,7 +206,7 @@ window.PORTFOLIO_DATA = {
             icon: "download",
           },
           secondaryAction: {
-            label: "View Projects",
+            label: "Explore Projects",
             url: "#projects",
             icon: "arrowDown",
           },
