@@ -1,37 +1,37 @@
 /* ============================================================================
-   METALLIC CINEMA PROFESSIONAL PORTFOLIO  —  style.css
+   MULTIVERSE POWER-CINEMA PORTFOLIO  —  style.css
    Displate dark-metal poster lighting + macOS SF Pro typography +
-   subtle atmospheric male hero silhouettes (background only).
+   13 shifting power/gem aurora themes + rotating geometric symbols +
+   background male hero silhouettes.
    ============================================================================ */
 
 :root {
-  --bg-obsidian: #06070b;
-  --bg-metal: #0b0d14;
-  --bg-panel: rgba(16, 19, 29, 0.72);
-  --bg-panel-hover: rgba(22, 26, 39, 0.86);
+  --bg-obsidian: #05060a;
+  --bg-panel: rgba(14, 17, 27, 0.72);
+  --bg-panel-hover: rgba(20, 24, 38, 0.88);
   --text-main: #f5f5f7;
-  --text-muted: #a1a7b8;
-  --text-dim: #6f7688;
-  --hairline: rgba(255, 255, 255, 0.085);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --text-muted: #a5acc0;
+  --text-dim: #737b90;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
 
-  /* Active section cinema rim-light gradient */
+  /* Live active theme variables (dynamically morphed across all 13 themes) */
   --accent-from: #dc2626;
-  --accent-to: #f97316;
-  --accent-glow: rgba(220, 38, 38, 0.34);
+  --accent-to: #f59e0b;
+  --accent-mid: #fbbf24;
+  --accent-glow: rgba(245, 158, 11, 0.38);
 
-  /* Authentic macOS / Apple Typography Stack (with Inter fallback) */
+  /* macOS / Apple typography stack with Inter webfont fallback */
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, "Segoe UI", sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", sans-serif;
   --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
 
   --header-h: 64px;
   --radius-panel: 18px;
-  --radius-sm: 10px;
   --container-max: 1160px;
 
-  --shadow-metal: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --shadow-poster: 0 34px 80px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-metal: 0 24px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-poster: 0 36px 90px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 *,
@@ -50,16 +50,12 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(220, 38, 38, 0.09), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 88% 22%, rgba(37, 99, 235, 0.08), transparent 60%),
-    var(--bg-obsidian);
+  background: var(--bg-obsidian);
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 body.nav-open,
@@ -91,8 +87,82 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   AMBIENT ATMOSPHERE & BRUSHED-METAL CANVAS
+   ANIMATED MULTIVERSE AURORA MESH BACKGROUND
    -------------------------------------------------------------------------- */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #0b0d17 0%, #040509 78%);
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.34;
+  transition: background 1.1s ease;
+  will-change: transform;
+}
+
+.aurora-orb-1 {
+  width: 52vw;
+  height: 52vw;
+  top: -16vw;
+  left: -10vw;
+  background: radial-gradient(circle, var(--accent-from), transparent 70%);
+  animation: orb-drift-1 18s ease-in-out infinite alternate;
+}
+
+.aurora-orb-2 {
+  width: 46vw;
+  height: 46vw;
+  top: 28vh;
+  right: -12vw;
+  background: radial-gradient(circle, var(--accent-to), transparent 70%);
+  animation: orb-drift-2 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb-3 {
+  width: 42vw;
+  height: 42vw;
+  bottom: -18vw;
+  left: 28vw;
+  background: radial-gradient(circle, var(--accent-mid), transparent 70%);
+  opacity: 0.22;
+  animation: orb-drift-3 26s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8vw, 10vh, 0) scale(1.16);
+  }
+}
+
+@keyframes orb-drift-2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(-10vw, -8vh, 0) scale(0.92);
+  }
+}
+
+@keyframes orb-drift-3 {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(-6vw, -12vh, 0) scale(1.18);
+  }
+}
+
+/* Live multi-mode Canvas power effects */
 .fx-canvas {
   position: fixed;
   inset: 0;
@@ -107,17 +177,17 @@ textarea {
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  z-index: 130;
+  height: 2.5px;
+  z-index: 140;
   background: rgba(255, 255, 255, 0.05);
 }
 
 .scroll-progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent-from), var(--accent-to));
-  box-shadow: 0 0 12px var(--accent-glow);
-  transition: background 0.45s ease;
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-mid), var(--accent-to));
+  box-shadow: 0 0 16px var(--accent-glow);
+  transition: background 0.5s ease;
 }
 
 /* --------------------------------------------------------------------------
@@ -129,7 +199,7 @@ textarea {
   z-index: 999;
   display: grid;
   place-items: center;
-  background: #050609;
+  background: #040508;
   pointer-events: none;
 }
 
@@ -142,7 +212,7 @@ textarea {
   left: 0;
   right: 0;
   height: 50.5%;
-  background: linear-gradient(180deg, #090b12 0%, #050609 100%);
+  background: linear-gradient(180deg, #090b13 0%, #040508 100%);
   z-index: 1;
 }
 
@@ -161,14 +231,14 @@ textarea {
   z-index: 2;
   text-align: center;
   padding: 1.5rem 2rem;
-  max-width: min(90vw, 560px);
+  max-width: min(90vw, 580px);
 }
 
 .intro-line {
-  width: 84px;
-  height: 1px;
+  width: 110px;
+  height: 1.5px;
   margin: 0 auto 1.15rem;
-  background: linear-gradient(90deg, transparent, #dc2626, #f97316, transparent);
+  background: linear-gradient(90deg, transparent, #dc2626, #f59e0b, #38bdf8, transparent);
 }
 
 .intro-line-bottom {
@@ -176,23 +246,22 @@ textarea {
 }
 
 .intro-stamp {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .intro-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  font-size: clamp(2.1rem, 5.5vw, 3.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.08;
-  background: linear-gradient(180deg, #ffffff 10%, #cbd5e1 95%);
+  background: linear-gradient(180deg, #fff 10%, #cbd5e1 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -201,13 +270,11 @@ textarea {
 .intro-subtitle {
   margin: 0.5rem 0 0;
   font-size: 0.92rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.56);
-  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.58);
 }
 
 /* --------------------------------------------------------------------------
-   macOS-STYLE TRANSLUCENT HEADER
+   macOS TRANSLUCENT HEADER
    -------------------------------------------------------------------------- */
 .site-header {
   position: fixed;
@@ -216,16 +283,16 @@ textarea {
   right: 0;
   height: var(--header-h);
   z-index: 100;
-  background: rgba(6, 7, 11, 0.62);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(5, 6, 10, 0.56);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(6, 7, 11, 0.84);
-  border-bottom-color: rgba(255, 255, 255, 0.11);
+  background: rgba(5, 6, 10, 0.84);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 .header-inner {
@@ -247,20 +314,19 @@ textarea {
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: #fff;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 18px var(--accent-glow);
-  transition: box-shadow 0.4s ease;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-from) 45%, rgba(255, 255, 255, 0.12)), rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--accent-to) 55%, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 0 22px var(--accent-glow);
+  transition: all 0.5s ease;
 }
 
 .brand-text {
@@ -290,7 +356,7 @@ textarea {
   font-weight: 500;
   color: var(--text-muted);
   white-space: nowrap;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.3s ease;
 }
 
 .nav-link:hover {
@@ -300,8 +366,8 @@ textarea {
 
 .nav-link.is-active {
   color: #fff;
-  background: rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, var(--accent-from) 26%, rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-to) 50%, rgba(255, 255, 255, 0.15));
 }
 
 .nav-toggle {
@@ -338,7 +404,7 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   SECTIONS & DISPLATE-STYLE SHADOW SILHOUETTE BACKDROPS
+   SECTIONS WITH DECORATIVE ROTATING POWER SYMBOLS & MALE SILHOUETTES
    -------------------------------------------------------------------------- */
 .main-content {
   position: relative;
@@ -348,55 +414,66 @@ textarea {
 .portfolio-section {
   --sec-from: var(--accent-from);
   --sec-to: var(--accent-to);
+  --sec-mid: var(--accent-mid);
   --sec-glow: var(--accent-glow);
   position: relative;
   padding: 6rem 1.4rem;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
 }
 
-/* Dramatic rim-light gradient glow behind each metal poster section */
+/* Section glow blends with live global override when user picks a gem/theme */
 .portfolio-section::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 65% 58% at 82% 48%, color-mix(in srgb, var(--sec-from) 15%, transparent), transparent 65%),
-    radial-gradient(ellipse 50% 42% at 15% 18%, color-mix(in srgb, var(--sec-to) 9%, transparent), transparent 62%);
+    radial-gradient(ellipse 60% 55% at 86% 42%, color-mix(in srgb, var(--accent-from) 16%, transparent), transparent 66%),
+    radial-gradient(ellipse 50% 42% at 10% 24%, color-mix(in srgb, var(--accent-to) 11%, transparent), transparent 64%);
   pointer-events: none;
   z-index: 0;
+  transition: background 0.8s ease;
 }
 
-/* Ultra-subtle brushed metal micro-grain texture */
-.portfolio-section::after {
-  content: "";
+/* Rotating decorative geometric power symbol behind each section */
+.section-symbol-bg {
   position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.25) 0px,
-    rgba(255, 255, 255, 0.25) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  top: 50%;
+  right: max(2vw, 12px);
+  width: min(380px, 44vw);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
   pointer-events: none;
   z-index: 0;
+  opacity: 0.24;
+  animation: symbol-rotate 44s linear infinite;
 }
 
-/* Anonymous original male hero shadow silhouette in background */
+.section-symbol-bg svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 28px var(--accent-glow));
+}
+
+@keyframes symbol-rotate {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* Anonymous original male hero shadow silhouette */
 .section-silhouette-bg {
   position: absolute;
-  right: max(-4vw, -40px);
+  right: max(-2vw, -20px);
   bottom: 0;
-  width: min(440px, 46vw);
+  width: min(380px, 42vw);
   height: 100%;
-  max-height: 540px;
+  max-height: 490px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.42;
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);
+  opacity: 0.34;
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.82) 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.82) 78%, transparent 100%);
 }
 
 .section-silhouette-bg svg {
@@ -413,7 +490,7 @@ textarea {
 
 .section-header {
   max-width: 680px;
-  margin-bottom: 2.75rem;
+  margin-bottom: 2.65rem;
 }
 
 .section-kicker {
@@ -426,14 +503,15 @@ textarea {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--sec-to) 82%, #fff);
+  color: color-mix(in srgb, var(--accent-to) 86%, #fff);
+  transition: color 0.5s ease;
 }
 
 .section-kicker::before {
   content: "";
-  width: 18px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--sec-from), var(--sec-to));
+  width: 22px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-to));
 }
 
 .section-title {
@@ -450,59 +528,50 @@ textarea {
   margin: 0.65rem 0 0;
   color: var(--text-muted);
   font-size: 1rem;
-  font-weight: 400;
 }
 
 /* --------------------------------------------------------------------------
-   GLASS-METAL PANELS, LIGHT SWEEP & BUTTONS
+   GLASS-METAL PANELS, BUTTONS & TAGS
    -------------------------------------------------------------------------- */
 .metal-panel {
   position: relative;
   background: var(--bg-panel);
-  backdrop-filter: saturate(150%) blur(18px);
-  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  backdrop-filter: saturate(160%) blur(20px);
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-metal);
   overflow: hidden;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.28s ease,
+    border-color 0.3s ease,
     background 0.28s ease,
-    box-shadow 0.28s ease;
+    box-shadow 0.3s ease;
 }
 
-/* Subtle top anodized metallic rim line */
 .metal-panel::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--sec-from) 75%, rgba(255, 255, 255, 0.35)),
-    color-mix(in srgb, var(--sec-to) 75%, rgba(255, 255, 255, 0.35)),
-    transparent
-  );
-  opacity: 0.65;
-  transition: opacity 0.28s ease;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent);
+  opacity: 0.62;
+  transition: opacity 0.3s ease, background 0.5s ease;
 }
 
 .metal-panel:hover {
   background: var(--bg-panel-hover);
-  border-color: color-mix(in srgb, var(--sec-to) 42%, rgba(255, 255, 255, 0.16));
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62),
-    0 0 36px color-mix(in srgb, var(--sec-glow) 35%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-color: color-mix(in srgb, var(--accent-to) 48%, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65),
+    0 0 42px color-mix(in srgb, var(--accent-glow) 45%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .metal-panel:hover::before {
   opacity: 1;
 }
 
-/* Pointer-tracked metallic sheen */
 .tilt-card {
   will-change: transform;
 }
@@ -515,7 +584,7 @@ textarea {
   transition: opacity 0.28s ease;
   background: radial-gradient(
     circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.085),
+    color-mix(in srgb, var(--accent-to) 16%, rgba(255, 255, 255, 0.12)),
     transparent 52%
   );
   z-index: 1;
@@ -525,9 +594,7 @@ textarea {
   opacity: 1;
 }
 
-/* Buttons */
 .btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -539,8 +606,7 @@ textarea {
   letter-spacing: -0.01em;
   cursor: pointer;
   border: 1px solid transparent;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease, background 0.3s ease;
   white-space: nowrap;
 }
 
@@ -552,13 +618,13 @@ textarea {
 
 .btn-primary {
   color: #fff;
-  background: linear-gradient(120deg, var(--sec-from, var(--accent-from)), var(--sec-to, var(--accent-to)));
-  box-shadow: 0 10px 28px var(--sec-glow, var(--accent-glow)), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  background: linear-gradient(120deg, var(--accent-from), var(--accent-to));
+  box-shadow: 0 10px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px var(--sec-glow, var(--accent-glow)), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  box-shadow: 0 14px 38px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .btn-secondary {
@@ -570,8 +636,8 @@ textarea {
 
 .btn-secondary:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: color-mix(in srgb, var(--accent-to) 55%, #fff);
 }
 
 .btn-sm {
@@ -579,7 +645,6 @@ textarea {
   font-size: 0.81rem;
 }
 
-/* Tags */
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -594,14 +659,13 @@ textarea {
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 500;
-  color: rgba(245, 245, 247, 0.88);
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(245, 245, 247, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--accent-to) 28%, rgba(255, 255, 255, 0.1));
 }
 
 /* --------------------------------------------------------------------------
-   TYPE 1: HERO (Executive layout + Displate framed male silhouette poster)
+   HERO SECTION + DISPLATE POSTER + ROTATING POWER SYMBOL
    -------------------------------------------------------------------------- */
 .section-hero {
   min-height: 100vh;
@@ -609,16 +673,6 @@ textarea {
   padding-bottom: 4.5rem;
   display: flex;
   align-items: center;
-}
-
-.hero-backdrop-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 42% 56% at 76% 48%, color-mix(in srgb, var(--sec-from) 26%, transparent), transparent 72%),
-    radial-gradient(ellipse 35% 40% at 62% 28%, color-mix(in srgb, var(--sec-to) 16%, transparent), transparent 70%);
 }
 
 .hero-grid {
@@ -635,7 +689,7 @@ textarea {
   font-weight: 700;
   letter-spacing: -0.038em;
   line-height: 1.02;
-  background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 100%);
+  background: linear-gradient(180deg, #fff 16%, color-mix(in srgb, var(--accent-to) 30%, #cbd5e1) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -646,8 +700,7 @@ textarea {
   font-family: var(--font-display);
   font-size: clamp(1.08rem, 2.2vw, 1.38rem);
   font-weight: 500;
-  letter-spacing: -0.01em;
-  background: linear-gradient(90deg, #fff, color-mix(in srgb, var(--sec-to) 85%, #fff));
+  background: linear-gradient(90deg, #fff, var(--accent-to));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -665,7 +718,7 @@ textarea {
 .hero-location svg {
   width: 15px;
   height: 15px;
-  color: var(--sec-to);
+  color: var(--accent-to);
 }
 
 .hero-summary {
@@ -699,66 +752,84 @@ textarea {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s ease;
 }
 
 .hero-chip-link svg {
   width: 14px;
   height: 14px;
-  color: var(--sec-to);
+  color: var(--accent-to);
 }
 
 .hero-chip-link:hover {
   color: #fff;
   transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--sec-to) 55%, rgba(255, 255, 255, 0.2));
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-to);
+  background: rgba(255, 255, 255, 0.09);
 }
 
-/* Displate-inspired Framed Metal Poster with Original Male Hero Silhouette */
+/* Framed Displate Poster with Rotating Power Ring + Male Silhouette */
 .poster-frame {
   position: relative;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 12px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 45%, rgba(220, 38, 38, 0.22));
-  box-shadow: var(--shadow-poster);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-to) 40%, rgba(255, 255, 255, 0.18)), rgba(255, 255, 255, 0.02) 48%, color-mix(in srgb, var(--accent-from) 38%, transparent));
+  box-shadow: var(--shadow-poster), 0 0 60px var(--accent-glow);
+  transition: box-shadow 0.6s ease, background 0.6s ease;
 }
 
 .poster-canvas {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 75% 60% at 50% 34%, color-mix(in srgb, var(--sec-from) 42%, transparent), transparent 68%),
-    radial-gradient(ellipse 65% 45% at 50% 88%, color-mix(in srgb, var(--sec-to) 24%, transparent), transparent 72%),
-    linear-gradient(180deg, #16090e 0%, #090a10 56%, #05060a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+    radial-gradient(ellipse 75% 60% at 50% 34%, color-mix(in srgb, var(--accent-from) 48%, transparent), transparent 68%),
+    radial-gradient(ellipse 65% 45% at 50% 88%, color-mix(in srgb, var(--accent-to) 28%, transparent), transparent 72%),
+    linear-gradient(180deg, #100c18 0%, #07080e 58%, #040509 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Animated anamorphic metal light sweep across the Displate poster */
+.poster-symbol-ring {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  z-index: 1;
+  opacity: 0.55;
+  animation: poster-spin 28s linear infinite;
+}
+
+.poster-symbol-ring svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px var(--accent-glow));
+}
+
+@keyframes poster-spin {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
 .poster-canvas::after {
   content: "";
   position: absolute;
   inset: -20% -60%;
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.09) 49%,
-    rgba(255, 255, 255, 0.02) 54%,
-    transparent 62%
-  );
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.11) 49%, transparent 60%);
   transform: translateX(-60%);
-  animation: metal-sweep 7.5s ease-in-out infinite;
+  animation: metal-sweep 7s ease-in-out infinite;
   pointer-events: none;
   z-index: 3;
 }
 
 @keyframes metal-sweep {
   0%,
-  30% {
+  25% {
     transform: translateX(-65%);
   }
   65%,
@@ -779,24 +850,24 @@ textarea {
 .poster-silhouette svg {
   width: 96%;
   height: 96%;
-  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--sec-from) 55%, transparent));
+  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--accent-from) 62%, transparent));
 }
 
 .poster-stats-bar {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   z-index: 4;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
-  padding: 0.72rem 0.65rem;
+  padding: 0.72rem 0.6rem;
   border-radius: 10px;
-  background: rgba(6, 7, 11, 0.76);
+  background: rgba(5, 6, 10, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .hero-stat {
@@ -808,7 +879,6 @@ textarea {
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: #fff;
   line-height: 1.15;
 }
@@ -816,7 +886,7 @@ textarea {
 .hero-stat-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -824,7 +894,166 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   TYPE 2: TEXT
+   FLOATING 6-GEM & 13-THEME POWER DOCK
+   -------------------------------------------------------------------------- */
+.theme-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.theme-dock-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(8, 10, 17, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 24px color-mix(in srgb, var(--accent-glow) 35%, transparent);
+}
+
+.gem-quick-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.gem-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+
+.gem-btn:hover {
+  transform: scale(1.22);
+}
+
+.gem-btn.is-active {
+  transform: scale(1.28);
+  border-color: #fff;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent-to);
+}
+
+.theme-panel {
+  width: min(330px, 88vw);
+  padding: 0.95rem;
+  border-radius: 16px;
+  background: rgba(8, 10, 17, 0.92);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+}
+
+.theme-panel[hidden] {
+  display: none;
+}
+
+.theme-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.theme-auto-btn {
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.theme-auto-btn.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--accent-from), var(--accent-to));
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.theme-swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.44rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-swatch-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.theme-swatch-btn.is-active {
+  border-color: var(--accent-to);
+  background: color-mix(in srgb, var(--accent-from) 22%, rgba(255, 255, 255, 0.06));
+}
+
+.theme-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION LAYOUTS: TEXT, TIMELINE, CARDS, BADGES, GALLERY, LINKS, CONTACT
    -------------------------------------------------------------------------- */
 .text-layout {
   display: grid;
@@ -866,7 +1095,7 @@ textarea {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: color-mix(in srgb, var(--sec-to) 85%, #fff);
+  color: var(--accent-to);
 }
 
 .text-meta-value {
@@ -874,12 +1103,8 @@ textarea {
   font-weight: 500;
   color: #fff;
   margin-top: 0.22rem;
-  font-size: 0.96rem;
 }
 
-/* --------------------------------------------------------------------------
-   TYPE 3: TIMELINE
-   -------------------------------------------------------------------------- */
 .timeline-list {
   position: relative;
   display: grid;
@@ -894,7 +1119,7 @@ textarea {
   top: 10px;
   bottom: 10px;
   width: 1.5px;
-  background: linear-gradient(180deg, var(--sec-from), var(--sec-to), transparent);
+  background: linear-gradient(180deg, var(--accent-from), var(--accent-to), transparent);
 }
 
 .timeline-item {
@@ -910,8 +1135,8 @@ textarea {
   height: 15px;
   border-radius: 50%;
   background: var(--bg-obsidian);
-  border: 2px solid var(--sec-to);
-  box-shadow: 0 0 14px var(--sec-glow);
+  border: 2px solid var(--accent-to);
+  box-shadow: 0 0 14px var(--accent-glow);
 }
 
 .timeline-top {
@@ -927,13 +1152,12 @@ textarea {
   font-family: var(--font-display);
   font-size: 1.18rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
   color: #fff;
 }
 
 .timeline-org {
   margin: 0.22rem 0 0;
-  color: color-mix(in srgb, var(--sec-to) 86%, #fff);
+  color: color-mix(in srgb, var(--accent-to) 86%, #fff);
   font-weight: 500;
   font-size: 0.93rem;
 }
@@ -942,27 +1166,25 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.42rem;
-  align-items: center;
+}
+
+.timeline-period,
+.timeline-badge {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
 }
 
 .timeline-period {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.24rem 0.65rem;
-  border-radius: 999px;
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-muted);
 }
 
 .timeline-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  padding: 0.24rem 0.65rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--sec-from) 22%, rgba(255, 255, 255, 0.04));
-  border: 1px solid color-mix(in srgb, var(--sec-to) 42%, transparent);
+  background: color-mix(in srgb, var(--accent-from) 26%, rgba(255, 255, 255, 0.05));
+  border: 1px solid color-mix(in srgb, var(--accent-to) 46%, transparent);
   color: #fff;
 }
 
@@ -972,9 +1194,6 @@ textarea {
   font-size: 0.95rem;
 }
 
-/* --------------------------------------------------------------------------
-   TYPE 4: CARDS
-   -------------------------------------------------------------------------- */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -996,14 +1215,14 @@ textarea {
 
 .filter-btn:hover {
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .filter-btn.is-active {
   color: #fff;
   border-color: transparent;
-  background: linear-gradient(120deg, var(--sec-from), var(--sec-to));
-  box-shadow: 0 6px 18px var(--sec-glow);
+  background: linear-gradient(120deg, var(--accent-from), var(--accent-to));
+  box-shadow: 0 6px 18px var(--accent-glow);
 }
 
 .cards-grid {
@@ -1049,9 +1268,9 @@ textarea {
   letter-spacing: 0.08em;
   padding: 0.2rem 0.56rem;
   border-radius: 999px;
-  color: color-mix(in srgb, var(--sec-to) 85%, #fff);
-  background: color-mix(in srgb, var(--sec-from) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sec-to) 32%, transparent);
+  color: color-mix(in srgb, var(--accent-to) 86%, #fff);
+  background: color-mix(in srgb, var(--accent-from) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-to) 36%, transparent);
 }
 
 .card-title {
@@ -1061,14 +1280,13 @@ textarea {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #fff;
-  line-height: 1.25;
 }
 
 .card-subtitle {
   margin: 0.25rem 0 0;
   font-size: 0.84rem;
   font-weight: 500;
-  color: color-mix(in srgb, var(--sec-to) 82%, #fff);
+  color: color-mix(in srgb, var(--accent-to) 86%, #fff);
 }
 
 .card-desc {
@@ -1093,9 +1311,6 @@ textarea {
   justify-content: center;
 }
 
-/* --------------------------------------------------------------------------
-   TYPE 5: BADGES
-   -------------------------------------------------------------------------- */
 .badges-groups {
   display: grid;
   gap: 1.15rem;
@@ -1112,7 +1327,7 @@ textarea {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--sec-to) 84%, #fff);
+  color: color-mix(in srgb, var(--accent-to) 88%, #fff);
 }
 
 .badges-grid {
@@ -1127,7 +1342,7 @@ textarea {
   gap: 0.5rem;
   padding: 0.5rem 0.92rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-weight: 500;
   font-size: 0.88rem;
@@ -1137,15 +1352,15 @@ textarea {
 
 .power-badge:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--sec-to) 52%, rgba(255, 255, 255, 0.2));
-  background: color-mix(in srgb, var(--sec-from) 14%, rgba(255, 255, 255, 0.05));
+  border-color: var(--accent-to);
+  background: color-mix(in srgb, var(--accent-from) 16%, rgba(255, 255, 255, 0.05));
 }
 
 .power-badge-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--sec-from), var(--sec-to));
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
   flex-shrink: 0;
 }
 
@@ -1153,13 +1368,10 @@ textarea {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
-  padding-left: 0.3rem;
+  padding-left: 0.35rem;
   border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* --------------------------------------------------------------------------
-   TYPE 6: GALLERY
-   -------------------------------------------------------------------------- */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -1178,7 +1390,7 @@ textarea {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--sec-from) 24%, #0b0d14), #090b12);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-from) 26%, #0b0d14), #090b12);
   display: grid;
   place-items: center;
 }
@@ -1224,9 +1436,6 @@ textarea {
   font-size: 0.86rem;
 }
 
-/* --------------------------------------------------------------------------
-   TYPE 7: LINKS
-   -------------------------------------------------------------------------- */
 .links-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1247,7 +1456,7 @@ textarea {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #fff;
 }
@@ -1277,12 +1486,11 @@ textarea {
 .link-badge {
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  font-weight: 500;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
-  color: color-mix(in srgb, var(--sec-to) 88%, #fff);
-  background: color-mix(in srgb, var(--sec-from) 20%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sec-to) 35%, transparent);
+  color: color-mix(in srgb, var(--accent-to) 88%, #fff);
+  background: color-mix(in srgb, var(--accent-from) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-to) 38%, transparent);
 }
 
 .link-handle {
@@ -1307,9 +1515,6 @@ textarea {
   transform: translate(2px, -2px);
 }
 
-/* --------------------------------------------------------------------------
-   TYPE 8: CONTACT
-   -------------------------------------------------------------------------- */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1334,8 +1539,8 @@ textarea {
   gap: 0.75rem;
   padding: 0.9rem 1rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .contact-channel-left {
@@ -1348,7 +1553,7 @@ textarea {
 .contact-channel-left svg {
   width: 18px;
   height: 18px;
-  color: var(--sec-to);
+  color: var(--accent-to);
   flex-shrink: 0;
 }
 
@@ -1382,14 +1587,12 @@ textarea {
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-main);
   font-size: 0.72rem;
-  font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.2s ease;
 }
 
 .copy-btn:hover {
-  border-color: var(--sec-to);
+  border-color: var(--accent-to);
   color: #fff;
 }
 
@@ -1413,18 +1616,17 @@ textarea {
   width: 100%;
   padding: 0.72rem 0.9rem;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(6, 7, 11, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(5, 6, 10, 0.72);
   color: #fff;
   font-size: 0.92rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--sec-to);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sec-glow) 35%, transparent);
+  border-color: var(--accent-to);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-glow) 35%, transparent);
 }
 
 .form-field textarea {
@@ -1435,18 +1637,18 @@ textarea {
 .contact-status {
   margin: 0;
   font-size: 0.84rem;
-  color: var(--sec-to);
+  color: var(--accent-to);
   min-height: 1.2em;
 }
 
 /* --------------------------------------------------------------------------
-   FOOTER
+   FOOTER & LIGHTBOX
    -------------------------------------------------------------------------- */
 .site-footer {
   position: relative;
   z-index: 2;
-  padding: 2.2rem 1.4rem 2.6rem;
-  background: #040508;
+  padding: 2.2rem 1.4rem 5.4rem;
+  background: rgba(4, 5, 8, 0.9);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -1473,17 +1675,8 @@ textarea {
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-muted);
   font-size: 0.8rem;
-  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.footer-top-btn:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
-}
-
-/* --------------------------------------------------------------------------
-   LIGHTBOX
-   -------------------------------------------------------------------------- */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1519,7 +1712,6 @@ textarea {
   overflow: hidden;
   background: #0d1018;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: var(--shadow-poster);
 }
 
 .lightbox-media img {
@@ -1531,16 +1723,6 @@ textarea {
 
 .lightbox-meta {
   padding: 1.25rem 1.45rem;
-}
-
-.lightbox-title {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.lightbox-desc {
-  margin: 0.4rem 0 1rem;
-  color: var(--text-muted);
 }
 
 .noscript-banner {
@@ -1583,7 +1765,7 @@ textarea {
     top: calc(var(--header-h) + 2px);
     left: 0;
     right: 0;
-    background: rgba(6, 7, 11, 0.96);
+    background: rgba(5, 6, 10, 0.96);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1rem 1.25rem 1.4rem;
@@ -1623,25 +1805,19 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .timeline-list {
-    padding-left: 1.65rem;
-  }
-
-  .timeline-node {
-    left: -1.65rem;
-    width: 13px;
-    height: 13px;
-  }
-
-  .text-panel,
-  .contact-info-panel,
-  .contact-form-panel {
-    padding: 1.35rem;
-  }
-
+  .section-symbol-bg,
   .section-silhouette-bg {
-    opacity: 0.26;
-    width: 78vw;
+    opacity: 0.18;
+    width: 72vw;
+  }
+
+  .theme-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .theme-toggle-btn span {
+    display: none;
   }
 }
 
@@ -1663,7 +1839,9 @@ textarea {
 
   .intro-overlay,
   .fx-canvas,
-  .poster-canvas::after {
-    display: none !important;
+  .poster-canvas::after,
+  .poster-symbol-ring,
+  .section-symbol-bg {
+    animation: none !important;
   }
 }

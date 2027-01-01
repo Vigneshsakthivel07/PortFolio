@@ -2,58 +2,42 @@
  * ============================================================================
  *  DYNAMIC PORTFOLIO DATA  —  content.js
  * ============================================================================
- *  ALL personal info, sections, links, projects, theme accents, and background
- *  silhouette styles live here. Nothing personal is hard-coded in index.html.
+ *  ALL personal info, sections, links, projects, 13 multiverse color themes
+ *  (7 heroic power themes + 6 cosmic gem themes), and background silhouettes
+ *  live here. Nothing personal is hard-coded in index.html.
  *
  *  HOW IT GROWS:
- *  - Add or reorder objects inside `sections` -> navigation, theme accents,
- *    background male-hero silhouettes, and animations update automatically.
+ *  - Add or reorder objects inside `sections` -> navigation, colors,
+ *    power animations, symbols, and scroll reveals update automatically.
  *  - Set `visible: false` to hide any section without deleting its data.
  *  - Empty fields, missing URLs, or empty sections are hidden automatically.
  *  - Supported section types:
  *      "hero" | "text" | "timeline" | "cards" | "badges" |
  *      "gallery" | "links" | "contact"
- *  - Supported background silhouette keys (anonymous original male shadows):
- *      "sentinel" | "architect" | "striker" | "guardian" | "monolith" | "none"
  *
- *  ----------------------------------------------------------------------------
- *  EXAMPLE 1 — ADDING A NEW PROJECT (inside the "projects" section's `items`):
- *  ----------------------------------------------------------------------------
+ *  EXAMPLE 1 — ADDING A NEW PROJECT (inside "projects" -> `items`):
  *  {
  *    title: "My New Project",
  *    date: "Jan 2027",
  *    subtitle: "Backend API Service",
- *    description: "Short summary of what the project solves and how it works.",
+ *    description: "Short summary of what the project solves.",
  *    tags: ["Java", "Spring Boot", "PostgreSQL"],
- *    links: [
- *      { label: "GitHub", url: "https://github.com/Vigneshsakthivel07/My-New-Project", icon: "github" },
- *      { label: "Live Demo", url: "https://example.com", icon: "external" }
- *    ],
+ *    links: [{ label: "View Repository", url: "https://github.com/Vigneshsakthivel07/My-New-Project", icon: "github" }],
  *    highlight: "Featured"
  *  }
  *
- *  ----------------------------------------------------------------------------
  *  EXAMPLE 2 — ADDING A NEW SECTION (anywhere inside `sections`):
- *  ----------------------------------------------------------------------------
  *  {
  *    id: "workshops",
  *    navLabel: "Workshops",
- *    kicker: "Chapter 11 • Training",
- *    title: "Workshops & Seminars",
- *    subtitle: "Technical sessions and hands-on labs attended.",
+ *    kicker: "11 • Training",
+ *    title: "Workshops",
+ *    subtitle: "Hands-on technical labs attended.",
  *    type: "timeline",
- *    theme: "emerald",
+ *    theme: "space",
  *    silhouette: "architect",
  *    visible: true,
- *    items: [
- *      {
- *        title: "Cloud Architecture Bootcamp",
- *        organization: "Developer Community",
- *        period: "Feb 2027",
- *        description: "Hands-on serverless architecture and deployment automation.",
- *        tags: ["AWS", "Serverless"]
- *      }
- *    ]
+ *    items: []
  *  }
  * ============================================================================
  */
@@ -66,39 +50,151 @@ window.PORTFOLIO_DATA = {
     introStamp: "B.TECH INFORMATION TECHNOLOGY",
     introTitle: "Vignesh Sakthivel",
     introSubtitle: "Software Developer • Java • Cloud • AI/ML",
-    footerTagline: "Software Developer Portfolio • Built to scale with new projects & milestones.",
+    footerTagline: "Software Developer Portfolio • 13 dynamic themes & live power effects.",
     copyrightName: "Vignesh Sakthivel",
     defaultShowMoreCount: 6,
   },
 
   /**
-   * Displate-inspired metallic cinema rim-light themes.
-   * Assign a preset name (e.g. "crimson") or a custom object { from, to, glow }.
+   * 13 Dynamic Color & Power-FX Themes:
+   * - 7 Heroic Power-Inspired Themes (original geometric symbols & animations)
+   * - 6 Cosmic Infinity-Gem Color Themes
+   * `fx` selects the live Canvas animation mode:
+   *   "reactor" | "aurora" | "lightning" | "kinetic" | "mandala" | "photon" | "steel" | "gems"
    */
   themePresets: {
-    crimson: {
-      name: "Crimson Ember",
+    // --- 7 Heroic Power Themes ---
+    reactor: {
+      name: "Arc Core",
+      group: "Power",
       from: "#dc2626",
-      to: "#f97316",
-      glow: "rgba(220, 38, 38, 0.34)",
+      to: "#f59e0b",
+      mid: "#fbbf24",
+      glow: "rgba(245, 158, 11, 0.38)",
+      fx: "reactor",
+      symbol: "reactor",
     },
-    cobalt: {
-      name: "Steel Blue",
-      from: "#2563eb",
-      to: "#6366f1",
-      glow: "rgba(59, 130, 246, 0.34)",
+    trickster: {
+      name: "Emerald Mist",
+      group: "Power",
+      from: "#047857",
+      to: "#84cc16",
+      mid: "#10b981",
+      glow: "rgba(16, 185, 129, 0.38)",
+      fx: "aurora",
+      symbol: "horns",
     },
-    emerald: {
-      name: "Arc Teal",
-      from: "#059669",
-      to: "#14b8a6",
-      glow: "rgba(20, 184, 166, 0.3)",
+    storm: {
+      name: "Storm Bolt",
+      group: "Power",
+      from: "#0284c7",
+      to: "#38bdf8",
+      mid: "#e0f2fe",
+      glow: "rgba(56, 189, 248, 0.42)",
+      fx: "lightning",
+      symbol: "bolt",
     },
-    gold: {
-      name: "Amber Rose",
-      from: "#d97706",
-      to: "#e11d48",
-      glow: "rgba(217, 119, 6, 0.32)",
+    panther: {
+      name: "Kinetic Violet",
+      group: "Power",
+      from: "#6d28d9",
+      to: "#c084fc",
+      mid: "#a855f7",
+      glow: "rgba(168, 85, 247, 0.4)",
+      fx: "kinetic",
+      symbol: "kinetic",
+    },
+    mystic: {
+      name: "Eldritch Gold",
+      group: "Power",
+      from: "#ea580c",
+      to: "#facc15",
+      mid: "#fb923c",
+      glow: "rgba(251, 146, 60, 0.4)",
+      fx: "mandala",
+      symbol: "mandala",
+    },
+    photon: {
+      name: "Photon Flare",
+      group: "Power",
+      from: "#e11d48",
+      to: "#38bdf8",
+      mid: "#f59e0b",
+      glow: "rgba(225, 29, 72, 0.38)",
+      fx: "photon",
+      symbol: "starburst",
+    },
+    vanguard: {
+      name: "Valor Steel",
+      group: "Power",
+      from: "#1d4ed8",
+      to: "#ef4444",
+      mid: "#cbd5e1",
+      glow: "rgba(59, 130, 246, 0.38)",
+      fx: "steel",
+      symbol: "starshield",
+    },
+
+    // --- 6 Cosmic Infinity-Gem Color Themes ---
+    space: {
+      name: "Space Blue",
+      group: "Gem",
+      from: "#1d4ed8",
+      to: "#38bdf8",
+      mid: "#60a5fa",
+      glow: "rgba(56, 189, 248, 0.44)",
+      fx: "photon",
+      symbol: "gem",
+    },
+    mind: {
+      name: "Mind Gold",
+      group: "Gem",
+      from: "#ca8a04",
+      to: "#fef08a",
+      mid: "#facc15",
+      glow: "rgba(250, 204, 21, 0.42)",
+      fx: "mandala",
+      symbol: "gem",
+    },
+    reality: {
+      name: "Reality Crimson",
+      group: "Gem",
+      from: "#b91c1c",
+      to: "#fb7185",
+      mid: "#ef4444",
+      glow: "rgba(239, 68, 68, 0.44)",
+      fx: "kinetic",
+      symbol: "gem",
+    },
+    power: {
+      name: "Power Violet",
+      group: "Gem",
+      from: "#7e22ce",
+      to: "#e879f9",
+      mid: "#a855f7",
+      glow: "rgba(192, 132, 252, 0.44)",
+      fx: "lightning",
+      symbol: "gem",
+    },
+    time: {
+      name: "Time Emerald",
+      group: "Gem",
+      from: "#047857",
+      to: "#34d399",
+      mid: "#10b981",
+      glow: "rgba(52, 211, 153, 0.42)",
+      fx: "mandala",
+      symbol: "gem",
+    },
+    soul: {
+      name: "Soul Amber",
+      group: "Gem",
+      from: "#c2410c",
+      to: "#fbbf24",
+      mid: "#f97316",
+      glow: "rgba(249, 115, 22, 0.44)",
+      fx: "aurora",
+      symbol: "gem",
     },
   },
 
@@ -106,14 +202,11 @@ window.PORTFOLIO_DATA = {
    * Ordered list of portfolio sections.
    */
   sections: [
-    /* ----------------------------------------------------------------------
-     * 1. HERO
-     * -------------------------------------------------------------------- */
     {
       id: "hero",
       navLabel: "Home",
       type: "hero",
-      theme: "crimson",
+      theme: "reactor",
       silhouette: "sentinel",
       visible: true,
       items: [
@@ -140,34 +233,14 @@ window.PORTFOLIO_DATA = {
             { label: "GeeksforGeeks", value: "700+" },
           ],
           quickLinks: [
-            {
-              label: "LinkedIn",
-              url: "https://linkedin.com/in/vigneshsakthivel07",
-              icon: "linkedin",
-            },
-            {
-              label: "GitHub",
-              url: "https://github.com/Vigneshsakthivel07",
-              icon: "github",
-            },
-            {
-              label: "LeetCode (500+)",
-              url: "https://leetcode.com/u/Omniverse_001/",
-              icon: "code",
-            },
-            {
-              label: "GeeksforGeeks (700+)",
-              url: "https://geeksforgeeks.org/profile/vignesh3otj",
-              icon: "trophy",
-            },
+            { label: "LinkedIn", url: "https://linkedin.com/in/vigneshsakthivel07", icon: "linkedin" },
+            { label: "GitHub", url: "https://github.com/Vigneshsakthivel07", icon: "github" },
+            { label: "LeetCode (500+)", url: "https://leetcode.com/u/Omniverse_001/", icon: "code" },
+            { label: "GeeksforGeeks (700+)", url: "https://geeksforgeeks.org/profile/vignesh3otj", icon: "trophy" },
           ],
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 2. ABOUT
-     * -------------------------------------------------------------------- */
     {
       id: "about",
       navLabel: "About",
@@ -175,7 +248,7 @@ window.PORTFOLIO_DATA = {
       title: "About",
       subtitle: "Engineering focus, academic foundation, and software principles",
       type: "text",
-      theme: "cobalt",
+      theme: "storm",
       silhouette: "architect",
       visible: true,
       items: [
@@ -191,10 +264,6 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 3. EDUCATION
-     * -------------------------------------------------------------------- */
     {
       id: "education",
       navLabel: "Education",
@@ -202,7 +271,7 @@ window.PORTFOLIO_DATA = {
       title: "Education",
       subtitle: "Academic progression and honors specialization",
       type: "timeline",
-      theme: "emerald",
+      theme: "trickster",
       silhouette: "monolith",
       visible: true,
       items: [
@@ -211,8 +280,7 @@ window.PORTFOLIO_DATA = {
           organization: "Kongu Engineering College",
           period: "2024 – 2028",
           badge: "CGPA 9.11/10",
-          description:
-            "Pursuing B.Tech IT with Honors in Data Science. Current semester GPA: 8.58.",
+          description: "Pursuing B.Tech IT with Honors in Data Science. Current semester GPA: 8.58.",
           tags: ["CGPA 9.11/10", "Current Semester GPA 8.58", "Honors in Data Science"],
         },
         {
@@ -225,10 +293,6 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 4. INTERNSHIPS
-     * -------------------------------------------------------------------- */
     {
       id: "internships",
       navLabel: "Experience",
@@ -236,7 +300,7 @@ window.PORTFOLIO_DATA = {
       title: "Internships",
       subtitle: "Applied software engineering, cloud automation, and AI/ML",
       type: "timeline",
-      theme: "gold",
+      theme: "mystic",
       silhouette: "striker",
       visible: true,
       items: [
@@ -245,8 +309,7 @@ window.PORTFOLIO_DATA = {
           organization: "Indian Institute of Computing and Technology",
           period: "Dec 2026 – Present",
           badge: "Present",
-          description:
-            "Working across Python, Data Science, Neural Networks, and Cybersecurity.",
+          description: "Working across Python, Data Science, Neural Networks, and Cybersecurity.",
           tags: ["Python", "Data Science", "Neural Networks", "Cybersecurity"],
         },
         {
@@ -260,10 +323,6 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 5. PROJECTS
-     * -------------------------------------------------------------------- */
     {
       id: "projects",
       navLabel: "Projects",
@@ -271,13 +330,10 @@ window.PORTFOLIO_DATA = {
       title: "Projects",
       subtitle: "Database-driven applications, analysis tools, and core data structures",
       type: "cards",
-      theme: "crimson",
+      theme: "panther",
       silhouette: "guardian",
       visible: true,
-      layoutOptions: {
-        enableFilters: true,
-        initialCount: 6,
-      },
+      layoutOptions: { enableFilters: true, initialCount: 6 },
       items: [
         {
           title: "UMS Console",
@@ -288,11 +344,7 @@ window.PORTFOLIO_DATA = {
           tags: ["Java", "JDBC", "MySQL", "DAO"],
           highlight: "Backend",
           links: [
-            {
-              label: "View Repository",
-              url: "https://github.com/Vigneshsakthivel07/UMS-Console",
-              icon: "github",
-            },
+            { label: "View Repository", url: "https://github.com/Vigneshsakthivel07/UMS-Console", icon: "github" },
           ],
         },
         {
@@ -344,10 +396,6 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 6. SKILLS
-     * -------------------------------------------------------------------- */
     {
       id: "skills",
       navLabel: "Skills",
@@ -355,7 +403,7 @@ window.PORTFOLIO_DATA = {
       title: "Skills & Technologies",
       subtitle: "Languages, frameworks, databases, cloud tools, and core domains",
       type: "badges",
-      theme: "cobalt",
+      theme: "vanguard",
       silhouette: "architect",
       visible: true,
       items: [
@@ -363,34 +411,26 @@ window.PORTFOLIO_DATA = {
         { label: "C", category: "Languages" },
         { label: "Python", category: "Languages" },
         { label: "SQL", category: "Languages" },
-
         { label: "FastAPI", category: "Frameworks & Libraries" },
         { label: "Streamlit", category: "Frameworks & Libraries" },
         { label: "scikit-learn", category: "Frameworks & Libraries" },
         { label: "JDBC", category: "Frameworks & Libraries" },
-
         { label: "MySQL", category: "Databases" },
         { label: "Oracle", category: "Databases" },
         { label: "PostgreSQL", category: "Databases" },
         { label: "MongoDB", category: "Databases" },
-
         { label: "AWS", category: "Cloud & Tools" },
         { label: "Maven", category: "Cloud & Tools" },
         { label: "Git", category: "Cloud & Tools" },
         { label: "GitHub", category: "Cloud & Tools" },
         { label: "IntelliJ IDEA", category: "Cloud & Tools" },
         { label: "VS Code", category: "Cloud & Tools" },
-
         { label: "DSA", category: "Core Domains" },
         { label: "OOP", category: "Core Domains" },
         { label: "Cloud Computing", category: "Core Domains" },
         { label: "AI/ML", category: "Core Domains" },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 7. ACHIEVEMENTS
-     * -------------------------------------------------------------------- */
     {
       id: "achievements",
       navLabel: "Achievements",
@@ -398,14 +438,10 @@ window.PORTFOLIO_DATA = {
       title: "Achievements",
       subtitle: "Hackathons, recognitions, and campus milestones",
       type: "cards",
-      theme: "gold",
+      theme: "photon",
       silhouette: "sentinel",
       visible: true,
-      layoutOptions: {
-        enableFilters: false,
-        initialCount: 8,
-        columns: 2,
-      },
+      layoutOptions: { enableFilters: false, initialCount: 8, columns: 2 },
       items: [
         {
           title: "SIH Internal Rounds",
@@ -437,10 +473,6 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 8. CERTIFICATIONS
-     * -------------------------------------------------------------------- */
     {
       id: "certifications",
       navLabel: "Certs",
@@ -448,14 +480,10 @@ window.PORTFOLIO_DATA = {
       title: "Certifications",
       subtitle: "Industry-recognized certifications and technical coursework",
       type: "cards",
-      theme: "emerald",
+      theme: "time",
       silhouette: "monolith",
       visible: true,
-      layoutOptions: {
-        enableFilters: false,
-        initialCount: 6,
-        columns: 2,
-      },
+      layoutOptions: { enableFilters: false, initialCount: 6, columns: 2 },
       items: [
         {
           title: "Oracle Certified Professional: Java SE 21 Developer",
@@ -473,10 +501,6 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 9. LANGUAGES
-     * -------------------------------------------------------------------- */
     {
       id: "languages",
       navLabel: "Languages",
@@ -484,7 +508,7 @@ window.PORTFOLIO_DATA = {
       title: "Languages",
       subtitle: "Read and write proficiency",
       type: "badges",
-      theme: "cobalt",
+      theme: "space",
       silhouette: "none",
       visible: true,
       items: [
@@ -493,10 +517,6 @@ window.PORTFOLIO_DATA = {
         { label: "Hindi", value: "Read & Write" },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 10. LINKS & PROFILES
-     * -------------------------------------------------------------------- */
     {
       id: "profiles",
       navLabel: "Profiles",
@@ -504,48 +524,17 @@ window.PORTFOLIO_DATA = {
       title: "Developer Profiles",
       subtitle: "Source code, competitive programming, and professional network",
       type: "links",
-      theme: "crimson",
+      theme: "power",
       silhouette: "striker",
       visible: true,
       items: [
-        {
-          label: "LinkedIn",
-          handle: "in/vigneshsakthivel07",
-          url: "https://linkedin.com/in/vigneshsakthivel07",
-          icon: "linkedin",
-        },
-        {
-          label: "GitHub",
-          handle: "Vigneshsakthivel07",
-          url: "https://github.com/Vigneshsakthivel07",
-          icon: "github",
-        },
-        {
-          label: "LeetCode",
-          handle: "Omniverse_001",
-          badge: "500+",
-          url: "https://leetcode.com/u/Omniverse_001/",
-          icon: "code",
-        },
-        {
-          label: "GeeksforGeeks",
-          handle: "vignesh3otj",
-          badge: "700+",
-          url: "https://geeksforgeeks.org/profile/vignesh3otj",
-          icon: "trophy",
-        },
-        {
-          label: "Resume PDF",
-          handle: "Resume_Vignesh_Sakthivel.pdf",
-          url: "assets/Resume_Vignesh_Sakthivel.pdf",
-          icon: "download",
-        },
+        { label: "LinkedIn", handle: "in/vigneshsakthivel07", url: "https://linkedin.com/in/vigneshsakthivel07", icon: "linkedin" },
+        { label: "GitHub", handle: "Vigneshsakthivel07", url: "https://github.com/Vigneshsakthivel07", icon: "github" },
+        { label: "LeetCode", handle: "Omniverse_001", badge: "500+", url: "https://leetcode.com/u/Omniverse_001/", icon: "code" },
+        { label: "GeeksforGeeks", handle: "vignesh3otj", badge: "700+", url: "https://geeksforgeeks.org/profile/vignesh3otj", icon: "trophy" },
+        { label: "Resume PDF", handle: "Resume_Vignesh_Sakthivel.pdf", url: "assets/Resume_Vignesh_Sakthivel.pdf", icon: "download" },
       ],
     },
-
-    /* ----------------------------------------------------------------------
-     * 11. CONTACT
-     * -------------------------------------------------------------------- */
     {
       id: "contact",
       navLabel: "Contact",
@@ -553,7 +542,7 @@ window.PORTFOLIO_DATA = {
       title: "Contact",
       subtitle: "Reach out for internships, software roles, and collaborations",
       type: "contact",
-      theme: "gold",
+      theme: "soul",
       silhouette: "guardian",
       visible: true,
       items: [
@@ -566,82 +555,12 @@ window.PORTFOLIO_DATA = {
       ],
     },
 
-    /* ======================================================================
-     * FUTURE-READY SECTIONS (visible: false — flip to true when ready!)
-     * ====================================================================== */
-    {
-      id: "blog",
-      navLabel: "Blog",
-      kicker: "Articles",
-      title: "Blog & Write-Ups",
-      subtitle: "Technical articles, lessons learned, and project deep dives",
-      type: "cards",
-      theme: "cobalt",
-      silhouette: "architect",
-      visible: false,
-      layoutOptions: { enableFilters: true, initialCount: 6 },
-      items: [],
-    },
-    {
-      id: "certificates-gallery",
-      navLabel: "Cert Gallery",
-      kicker: "Archive",
-      title: "Certificates Gallery",
-      subtitle: "Visual archive of earned certificates and credentials",
-      type: "gallery",
-      theme: "emerald",
-      silhouette: "monolith",
-      visible: false,
-      items: [],
-    },
-    {
-      id: "hackathons",
-      navLabel: "Hackathons",
-      kicker: "Competitions",
-      title: "Hackathons",
-      subtitle: "Sprint builds, team challenges, and demo days",
-      type: "timeline",
-      theme: "crimson",
-      silhouette: "striker",
-      visible: false,
-      items: [],
-    },
-    {
-      id: "testimonials",
-      navLabel: "Testimonials",
-      kicker: "Endorsements",
-      title: "Testimonials",
-      subtitle: "Feedback from mentors, teammates, and collaborators",
-      type: "cards",
-      theme: "gold",
-      silhouette: "none",
-      visible: false,
-      layoutOptions: { enableFilters: false, initialCount: 6, columns: 2 },
-      items: [],
-    },
-    {
-      id: "coding-stats",
-      navLabel: "Stats",
-      kicker: "Metrics",
-      title: "Coding Stats",
-      subtitle: "Problem-solving milestones and platform analytics",
-      type: "badges",
-      theme: "emerald",
-      silhouette: "none",
-      visible: false,
-      items: [],
-    },
-    {
-      id: "videos",
-      navLabel: "Videos",
-      kicker: "Demos",
-      title: "Demo Videos",
-      subtitle: "Project walkthroughs, talks, and screen recordings",
-      type: "gallery",
-      theme: "crimson",
-      silhouette: "guardian",
-      visible: false,
-      items: [],
-    },
+    /* FUTURE-READY SECTIONS (visible: false) */
+    { id: "blog", navLabel: "Blog", kicker: "Articles", title: "Blog & Write-Ups", subtitle: "Technical articles and deep dives", type: "cards", theme: "mind", silhouette: "architect", visible: false, layoutOptions: { enableFilters: true, initialCount: 6 }, items: [] },
+    { id: "certificates-gallery", navLabel: "Cert Gallery", kicker: "Archive", title: "Certificates Gallery", subtitle: "Visual archive of earned certificates", type: "gallery", theme: "time", silhouette: "monolith", visible: false, items: [] },
+    { id: "hackathons", navLabel: "Hackathons", kicker: "Competitions", title: "Hackathons", subtitle: "Sprint builds and demo days", type: "timeline", theme: "reality", silhouette: "striker", visible: false, items: [] },
+    { id: "testimonials", navLabel: "Testimonials", kicker: "Endorsements", title: "Testimonials", subtitle: "Feedback from mentors and teammates", type: "cards", theme: "soul", silhouette: "none", visible: false, layoutOptions: { enableFilters: false, initialCount: 6, columns: 2 }, items: [] },
+    { id: "coding-stats", navLabel: "Stats", kicker: "Metrics", title: "Coding Stats", subtitle: "Problem-solving milestones", type: "badges", theme: "space", silhouette: "none", visible: false, items: [] },
+    { id: "videos", navLabel: "Videos", kicker: "Demos", title: "Demo Videos", subtitle: "Project walkthroughs and demos", type: "gallery", theme: "power", silhouette: "guardian", visible: false, items: [] },
   ],
 };

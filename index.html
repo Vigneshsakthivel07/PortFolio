@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080c" />
+    <meta name="theme-color" content="#06070b" />
     <title>Portfolio</title>
 
     <!-- Webfont fallback matching macOS SF Pro Display / SF Pro Text & SF Mono -->
@@ -17,6 +17,16 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Animated shifting multiverse aurora mesh backdrop -->
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-orb aurora-orb-1"></div>
+      <div class="aurora-orb aurora-orb-2"></div>
+      <div class="aurora-orb aurora-orb-3"></div>
+    </div>
+
+    <!-- Live multi-mode Canvas power-FX layer (reactor, lightning, mandala, kinetic, photon, aurora) -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
     <!-- Cinematic dark-metal aperture intro (< 1.5s; skipped for reduced motion) -->
     <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
       <div class="intro-shutter intro-shutter-top"></div>
@@ -29,9 +39,6 @@
         <div class="intro-line intro-line-bottom"></div>
       </div>
     </div>
-
-    <!-- Subtle atmospheric embers, rim light dust & energy drift -->
-    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
     <!-- Minimal top metallic scroll progress hairline -->
     <div class="scroll-progress-track" aria-hidden="true">
@@ -67,6 +74,35 @@
 
     <!-- Dynamically rendered sections from content.js -->
     <main id="main-content" class="main-content"></main>
+
+    <!-- Floating Interactive 6-Gem & 13-Theme Power Dock -->
+    <aside id="theme-dock" class="theme-dock" aria-label="Theme and power effect switcher">
+      <div id="theme-panel" class="theme-panel" hidden>
+        <div class="theme-panel-head">
+          <span>Power Themes &amp; Gems (13)</span>
+          <button id="theme-auto-btn" class="theme-auto-btn is-active" type="button">
+            Auto-Scroll
+          </button>
+        </div>
+        <div id="theme-grid" class="theme-grid"></div>
+      </div>
+      <div class="theme-dock-bar">
+        <div id="gem-quick-bar" class="gem-quick-bar"></div>
+        <button
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="theme-panel"
+          title="Open all 13 power themes"
+        >
+          <span id="active-theme-label">Arc Core</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </button>
+      </div>
+    </aside>
 
     <!-- Dynamic footer -->
     <footer id="site-footer" class="site-footer">
@@ -106,7 +142,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
-    <!-- Data first, then dynamic renderer & cinema animation engine -->
+    <!-- Data first, then dynamic renderer & multiverse power FX engine -->
     <script src="content.js" defer></script>
     <script src="script.js" defer></script>
   </body>
