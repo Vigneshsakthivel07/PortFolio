@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070811" />
+    <title>Portfolio</title>
+
+    <!-- Google Fonts: Comic headline display + clean modern body + mono accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Quick page-flip comic intro (under 2s; auto-skipped for reduced motion) -->
+    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+      <div class="intro-page intro-page-back"></div>
+      <div class="intro-page intro-page-front">
+        <div class="intro-halftone"></div>
+        <div class="intro-card">
+          <div id="intro-emblem" class="intro-emblem"></div>
+          <p id="intro-stamp" class="intro-stamp"></p>
+          <h1 id="intro-title" class="intro-title"></h1>
+          <p id="intro-subtitle" class="intro-subtitle"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ambient particle sparks, mouse trail & click burst canvas -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top glowing scroll progress bar -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Dynamic single-scroll navigation -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a id="brand-link" class="brand-link" href="#hero" aria-label="Home">
+          <span id="brand-emblem" class="brand-emblem" aria-hidden="true"></span>
+          <span id="brand-text" class="brand-text"></span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links"></ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Everything inside #main-content is rendered dynamically from content.js -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Dynamic footer -->
+    <footer id="site-footer" class="site-footer">
+      <div id="footer-inner" class="footer-inner"></div>
+    </footer>
+
+    <!-- Lightbox modal for gallery items -->
+    <div id="lightbox" class="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">
+        ×
+      </button>
+      <div class="lightbox-body">
+        <div id="lightbox-media" class="lightbox-media"></div>
+        <div class="lightbox-meta">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <p id="lightbox-desc" class="lightbox-desc"></p>
+          <a
+            id="lightbox-link"
+            class="btn btn-primary"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+            >Open Resource</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-banner">
+        Please enable JavaScript to view this dynamic portfolio.
+      </div>
+    </noscript>
+
+    <!-- GSAP + ScrollTrigger CDN (script.js gracefully falls back if unavailable) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+    <!-- Data first, then renderer & animation engine -->
+    <script src="content.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
