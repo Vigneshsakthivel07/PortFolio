@@ -3,47 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070811" />
+    <meta name="theme-color" content="#07080c" />
     <title>Portfolio</title>
 
-    <!-- Google Fonts: Comic headline display + clean modern body + mono accents -->
+    <!-- Webfont fallback matching macOS SF Pro Display / SF Pro Text & SF Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- Quick page-flip comic intro (under 2s; auto-skipped for reduced motion) -->
+    <!-- Cinematic dark-metal aperture intro (< 1.5s; skipped for reduced motion) -->
     <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
-      <div class="intro-page intro-page-back"></div>
-      <div class="intro-page intro-page-front">
-        <div class="intro-halftone"></div>
-        <div class="intro-card">
-          <div id="intro-emblem" class="intro-emblem"></div>
-          <p id="intro-stamp" class="intro-stamp"></p>
-          <h1 id="intro-title" class="intro-title"></h1>
-          <p id="intro-subtitle" class="intro-subtitle"></p>
-        </div>
+      <div class="intro-shutter intro-shutter-top"></div>
+      <div class="intro-shutter intro-shutter-bottom"></div>
+      <div class="intro-center">
+        <div class="intro-line"></div>
+        <p id="intro-stamp" class="intro-stamp"></p>
+        <h1 id="intro-title" class="intro-title"></h1>
+        <p id="intro-subtitle" class="intro-subtitle"></p>
+        <div class="intro-line intro-line-bottom"></div>
       </div>
     </div>
 
-    <!-- Ambient particle sparks, mouse trail & click burst canvas -->
+    <!-- Subtle atmospheric embers, rim light dust & energy drift -->
     <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
-    <!-- Top glowing scroll progress bar -->
+    <!-- Minimal top metallic scroll progress hairline -->
     <div class="scroll-progress-track" aria-hidden="true">
       <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
     </div>
 
-    <!-- Dynamic single-scroll navigation -->
+    <!-- Translucent macOS-style sticky navigation -->
     <header id="site-header" class="site-header">
       <div class="header-inner">
         <a id="brand-link" class="brand-link" href="#hero" aria-label="Home">
-          <span id="brand-emblem" class="brand-emblem" aria-hidden="true"></span>
+          <span id="brand-mark" class="brand-mark" aria-hidden="true"></span>
           <span id="brand-text" class="brand-text"></span>
         </a>
 
@@ -66,7 +65,7 @@
       </div>
     </header>
 
-    <!-- Everything inside #main-content is rendered dynamically from content.js -->
+    <!-- Dynamically rendered sections from content.js -->
     <main id="main-content" class="main-content"></main>
 
     <!-- Dynamic footer -->
@@ -99,15 +98,15 @@
 
     <noscript>
       <div class="noscript-banner">
-        Please enable JavaScript to view this dynamic portfolio.
+        Please enable JavaScript to view this portfolio.
       </div>
     </noscript>
 
-    <!-- GSAP + ScrollTrigger CDN (script.js gracefully falls back if unavailable) -->
+    <!-- GSAP + ScrollTrigger CDN (graceful fallback if unavailable) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
-    <!-- Data first, then renderer & animation engine -->
+    <!-- Data first, then dynamic renderer & cinema animation engine -->
     <script src="content.js" defer></script>
     <script src="script.js" defer></script>
   </body>

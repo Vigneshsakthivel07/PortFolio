@@ -2,23 +2,16 @@
  * ============================================================================
  *  DYNAMIC PORTFOLIO ENGINE  —  script.js
  * ============================================================================
- *  Reads window.PORTFOLIO_DATA from content.js and dynamically builds:
- *  - Navigation bar & scroll-spy
- *  - All 8 reusable section layouts:
- *      hero, text, timeline, cards, badges, gallery, links, contact
- *  - Original inline SVG hero emblems & parallax skyline art
- *  - Tag filters & "Show More" pagination for cards
- *  - Canvas particle sparks, mouse energy trails & click bursts
- *  - Comic click popups, 3D card tilt, lightbox & GSAP ScrollTrigger FX
+ *  Displate metallic-cinema aesthetic + macOS typography + professional
+ *  B.Tech IT layout. Background features anonymous, original male hero
+ *  shadow silhouettes ONLY (zero Marvel characters or logos).
  * ============================================================================
  */
 (() => {
   "use strict";
 
   const DATA = window.PORTFOLIO_DATA;
-  if (!DATA || !Array.isArray(DATA.sections)) {
-    return;
-  }
+  if (!DATA || !Array.isArray(DATA.sections)) return;
 
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const HAS_GSAP = typeof window.gsap !== "undefined";
@@ -28,18 +21,13 @@
     window.gsap.registerPlugin(window.ScrollTrigger);
   }
 
-  /* --------------------------------------------------------------------------
-     STATE
-     ------------------------------------------------------------------------ */
   const state = {
     activeTheme: {
-      from: "#e63946",
-      to: "#ff6b00",
-      glow: "rgba(255, 84, 38, 0.42)",
+      from: "#dc2626",
+      to: "#f97316",
+      glow: "rgba(220, 38, 38, 0.34)",
     },
     particles: [],
-    sparks: [],
-    mouse: { x: -999, y: -999, active: false },
     renderedSections: [],
   };
 
@@ -72,9 +60,7 @@
       } else if (key === "html") {
         node.innerHTML = val;
       } else if (key === "style" && typeof val === "object") {
-        Object.entries(val).forEach(([prop, pVal]) => {
-          node.style.setProperty(prop, pVal);
-        });
+        Object.entries(val).forEach(([prop, pVal]) => node.style.setProperty(prop, pVal));
       } else if (key.startsWith("on") && typeof val === "function") {
         node.addEventListener(key.slice(2).toLowerCase(), val);
       } else if (val === true) {
@@ -93,13 +79,11 @@
         node.appendChild(child);
       }
     });
-
     return node;
   }
 
   function isExternalUrl(url) {
-    if (!isNonEmpty(url)) return false;
-    return /^https?:\/\//i.test(url.trim());
+    return isNonEmpty(url) && /^https?:\/\//i.test(url.trim());
   }
 
   function getSafeUrl(url) {
@@ -132,24 +116,17 @@
   function resolveTheme(theme) {
     const presets = DATA.themePresets || {};
     const fallback = presets.crimson || {
-      from: "#e63946",
-      to: "#ff6b00",
-      glow: "rgba(255, 84, 38, 0.42)",
+      from: "#dc2626",
+      to: "#f97316",
+      glow: "rgba(220, 38, 38, 0.34)",
     };
-
     if (!theme) return fallback;
-    if (typeof theme === "string") {
-      return presets[theme] || fallback;
-    }
+    if (typeof theme === "string") return presets[theme] || fallback;
     if (typeof theme === "object") {
       const base = presets[theme.preset] || fallback;
       const from = theme.from || base.from;
       const to = theme.to || base.to;
-      return {
-        from,
-        to,
-        glow: theme.glow || `${from}66`,
-      };
+      return { from, to, glow: theme.glow || `${from}55` };
     }
     return fallback;
   }
@@ -163,8 +140,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     ORIGINAL INLINE SVG ICONS & HERO EMBLEMS
-     (Zero Marvel logos or copyrighted characters — 100% original geometry)
+     UI ICONS (clean minimalist stroke icons)
      ------------------------------------------------------------------------ */
   const ICONS = {
     github:
@@ -172,113 +148,151 @@
     linkedin:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a2.01 2.01 0 1 0 0 4.02 2.01 2.01 0 0 0 0-4.02ZM20.44 13.02c0-3.21-1.71-4.7-4-4.7-1.84 0-2.66 1.02-3.12 1.73V8.5H9.94c.04.98 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.9.26-.66.85-1.35 1.85-1.35 1.3 0 1.82 1.01 1.82 2.49v5.9h3.33v-6.48Z"/></svg>',
     code:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     trophy:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
     mail:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
     phone:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
     mapPin:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
     download:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     external:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
     arrowDown:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
     arrowUpRight:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
     send:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
     play:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-    spark:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>',
   };
 
   function getIcon(name) {
-    return ICONS[name] || ICONS.spark;
-  }
-
-  function getEmblemSvg(key, from = "#e63946", to = "#ff6b00") {
-    const gid = `g_${key}_${Math.random().toString(36).slice(2, 6)}`;
-    const shapes = {
-      solaris: `<polygon points="50,6 63,34 94,38 71,59 77,90 50,74 23,90 29,59 6,38 37,34" fill="url(#${gid})"/><circle cx="50" cy="50" r="14" fill="#070811"/><circle cx="50" cy="50" r="7" fill="#fff"/>`,
-      voltara: `<polygon points="56,6 22,54 48,54 42,94 78,44 52,44" fill="url(#${gid})" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
-      chronox: `<circle cx="50" cy="50" r="38" fill="none" stroke="url(#${gid})" stroke-width="7"/><polygon points="50,22 68,50 50,78 32,50" fill="url(#${gid})"/><circle cx="50" cy="50" r="8" fill="#070811"/>`,
-      helix: `<polygon points="50,8 88,30 88,70 50,92 12,70 12,30" fill="none" stroke="url(#${gid})" stroke-width="7"/><path d="M26 36 C50 64, 50 36, 74 64" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
-      vulcanix: `<polygon points="50,8 88,50 50,92 12,50" fill="url(#${gid})"/><polygon points="50,26 70,50 50,74 30,50" fill="#070811"/><rect x="44" y="44" width="12" height="12" transform="rotate(45 50 50)" fill="#fff"/>`,
-      prismara: `<polygon points="50,8 92,82 8,82" fill="none" stroke="url(#${gid})" stroke-width="7" stroke-linejoin="round"/><polygon points="50,28 74,72 26,72" fill="url(#${gid})"/>`,
-      astraea: `<path d="M50 6 L60 40 L94 50 L60 60 L50 94 L40 60 L6 50 L40 40 Z" fill="url(#${gid})"/><circle cx="50" cy="50" r="10" fill="#fff"/>`,
-      cipheron: `<path d="M50 8 L86 24 V52 C86 73 70 86 50 94 C30 86 14 73 14 52 V24 Z" fill="none" stroke="url(#${gid})" stroke-width="7"/><rect x="38" y="38" width="24" height="24" rx="5" fill="url(#${gid})"/>`,
-      polyvox: `<circle cx="50" cy="50" r="12" fill="#fff"/><path d="M28 28 A31 31 0 0 0 28 72 M72 28 A31 31 0 0 1 72 72" fill="none" stroke="url(#${gid})" stroke-width="7" stroke-linecap="round"/><path d="M16 18 A46 46 0 0 0 16 82 M84 18 A46 46 0 0 1 84 82" fill="none" stroke="url(#${gid})" stroke-width="5" stroke-linecap="round" opacity="0.65"/>`,
-      beacon: `<polygon points="50,10 62,40 92,50 62,60 50,90 38,60 8,50 38,40" fill="none" stroke="url(#${gid})" stroke-width="6"/><circle cx="50" cy="50" r="16" fill="url(#${gid})"/>`,
-      scribe: `<rect x="20" y="16" width="60" height="68" rx="8" fill="none" stroke="url(#${gid})" stroke-width="7"/><line x1="34" y1="36" x2="66" y2="36" stroke="#fff" stroke-width="5"/><line x1="34" y1="52" x2="66" y2="52" stroke="url(#${gid})" stroke-width="5"/><line x1="34" y1="68" x2="54" y2="68" stroke="#fff" stroke-width="5"/>`,
-      vault: `<rect x="16" y="20" width="68" height="60" rx="10" fill="none" stroke="url(#${gid})" stroke-width="7"/><circle cx="50" cy="50" r="14" fill="url(#${gid})"/>`,
-      titan: `<polygon points="50,6 90,28 78,86 22,86 10,28" fill="url(#${gid})"/><polygon points="50,24 68,42 60,72 40,72 32,42" fill="#070811"/>`,
-      oracle: `<ellipse cx="50" cy="50" rx="40" ry="24" fill="none" stroke="url(#${gid})" stroke-width="7"/><circle cx="50" cy="50" r="13" fill="url(#${gid})"/>`,
-      metric: `<rect x="16" y="54" width="16" height="30" rx="3" fill="url(#${gid})"/><rect x="42" y="34" width="16" height="50" rx="3" fill="#fff"/><rect x="68" y="16" width="16" height="68" rx="3" fill="url(#${gid})"/>`,
-      reel: `<rect x="12" y="22" width="76" height="56" rx="10" fill="none" stroke="url(#${gid})" stroke-width="7"/><polygon points="43,36 68,50 43,64" fill="url(#${gid})"/>`,
-    };
-    const body = shapes[key] || shapes.solaris;
-    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${escapeAttr(from)}"/><stop offset="100%" stop-color="${escapeAttr(to)}"/></linearGradient></defs>${body}</svg>`;
-  }
-
-  function getSkylineSvg(from, to) {
-    return `
-      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="skylineGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="${escapeAttr(from)}" stop-opacity="0.32"/>
-            <stop offset="50%" stop-color="${escapeAttr(to)}" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="${escapeAttr(from)}" stop-opacity="0.3"/>
-          </linearGradient>
-        </defs>
-        <g class="skyline-layer-far" fill="url(#skylineGlow)">
-          <path d="M0,320 L0,190 L55,190 L55,150 L95,150 L95,210 L145,210 L145,118 L192,118 L192,90 L215,90 L215,118 L245,118 L245,200 L310,200 L310,140 L370,140 L370,175 L430,175 L430,96 L465,68 L500,96 L500,195 L575,195 L575,132 L645,132 L645,165 L710,165 L710,74 L735,44 L760,74 L760,155 L830,155 L830,115 L895,115 L895,180 L960,180 L960,104 L1020,104 L1020,170 L1085,170 L1085,126 L1150,126 L1150,190 L1220,190 L1220,98 L1275,98 L1275,160 L1340,160 L1340,124 L1395,124 L1395,196 L1440,196 L1440,320 Z"/>
-        </g>
-        <g class="skyline-layer-near" fill="#06070f" stroke="${escapeAttr(to)}" stroke-opacity="0.24" stroke-width="1.5">
-          <path d="M0,320 L0,235 L70,235 L70,188 L120,188 L120,250 L210,250 L210,165 L270,165 L270,220 L345,220 L345,192 L415,192 L415,248 L515,248 L515,160 L585,160 L585,226 L675,226 L675,178 L755,178 L755,240 L860,240 L860,168 L930,168 L930,232 L1015,232 L1015,152 L1080,152 L1080,222 L1175,222 L1175,182 L1245,182 L1245,245 L1335,245 L1335,175 L1405,175 L1405,228 L1440,228 L1440,320 Z"/>
-        </g>
-      </svg>
-    `;
+    return ICONS[name] || ICONS.external;
   }
 
   /* --------------------------------------------------------------------------
-     UI BUILDING BLOCKS
+     ORIGINAL ANONYMOUS MALE HERO SHADOW SILHOUETTES (Background Only)
+     Crafted as sleek Displate-inspired rim-lit dark figures.
+     No Marvel characters, no logos, no copyrighted symbols.
      ------------------------------------------------------------------------ */
-  function buildHeroGuide(heroKey, theme) {
-    const hero = (DATA.heroes && DATA.heroes[heroKey]) || null;
-    if (!hero) return null;
-    return el("div", { className: "hero-guide-card" }, [
-      el("div", {
-        className: "hero-guide-emblem",
-        html: getEmblemSvg(hero.emblem || heroKey, theme.from, theme.to),
-      }),
-      el("div", { className: "hero-guide-meta" }, [
-        el("p", { className: "hero-guide-name", text: hero.name }),
-        el("p", { className: "hero-guide-power", text: hero.power || hero.role }),
-        hero.tagline ? el("p", { className: "hero-guide-tag", text: hero.tagline }) : null,
-      ]),
-    ]);
+  function getSilhouetteSvg(key, from = "#dc2626", to = "#f97316") {
+    if (!key || key === "none") return "";
+    const uid = `sil_${key}_${Math.random().toString(36).slice(2, 6)}`;
+
+    const defs = `
+      <defs>
+        <linearGradient id="${uid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${escapeAttr(from)}" stop-opacity="0.95"/>
+          <stop offset="55%" stop-color="${escapeAttr(to)}" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="${escapeAttr(from)}" stop-opacity="0.08"/>
+        </linearGradient>
+        <radialGradient id="${uid}_halo" cx="50%" cy="32%" r="52%">
+          <stop offset="0%" stop-color="${escapeAttr(from)}" stop-opacity="0.45"/>
+          <stop offset="65%" stop-color="${escapeAttr(to)}" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="${uid}_body" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0d0f17"/>
+          <stop offset="62%" stop-color="#06070b"/>
+          <stop offset="100%" stop-color="#040508"/>
+        </linearGradient>
+      </defs>
+    `;
+
+    // 1. Sentinel — Broad-shouldered standing male silhouette with dramatic cloak in shadow
+    const sentinel = `
+      <circle cx="200" cy="175" r="145" fill="url(#${uid}_halo)"/>
+      <circle cx="200" cy="175" r="118" fill="none" stroke="url(#${uid}_rim)" stroke-width="1" opacity="0.32"/>
+      <!-- Flowing shadow cape behind figure -->
+      <path d="M142,155 C106,210 72,320 56,490 L344,490 C328,325 292,212 258,155 Z" fill="#07080d" stroke="url(#${uid}_rim)" stroke-width="1.2" opacity="0.9"/>
+      <!-- Male heroic figure silhouette -->
+      <path d="M200,72
+               C218,72 230,86 230,104 C230,119 221,131 212,136
+               L216,148
+               C248,156 278,172 288,196
+               L298,274 C300,288 286,294 278,284 L264,228
+               L254,308 L266,490 L220,490 L205,342 L195,342 L180,490 L134,490
+               L146,308 L136,228 L122,284 C114,294 100,288 102,274 L112,196
+               C122,172 152,156 184,148
+               L188,136 C179,131 170,119 170,104 C170,86 182,72 200,72 Z"
+            fill="url(#${uid}_body)" stroke="url(#${uid}_rim)" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Subtle rim accent highlight on shoulders -->
+      <path d="M126,184 C146,164 170,154 188,149 M212,149 C230,154 254,164 274,184"
+            fill="none" stroke="${escapeAttr(to)}" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
+    `;
+
+    // 2. Architect — Cloaked standing male shadow overlooking horizon
+    const architect = `
+      <ellipse cx="220" cy="210" rx="150" ry="165" fill="url(#${uid}_halo)"/>
+      <path d="M225,88
+               C244,88 256,102 254,122 C252,134 244,144 236,149
+               L244,162 C276,172 302,195 314,234 L334,490 L122,490
+               L142,248 C154,200 176,176 204,162 L212,149
+               C203,144 196,133 196,120 C196,100 208,88 225,88 Z"
+            fill="url(#${uid}_body)" stroke="url(#${uid}_rim)" stroke-width="2"/>
+      <line x1="80" y1="310" x2="355" y2="310" stroke="url(#${uid}_rim)" stroke-width="1" opacity="0.22"/>
+    `;
+
+    // 3. Striker — Angled athletic male shadow silhouette in stride
+    const striker = `
+      <ellipse cx="215" cy="220" rx="145" ry="155" fill="url(#${uid}_halo)"/>
+      <path d="M236,92
+               C252,92 263,105 262,122 C260,136 250,146 240,151
+               L246,166 C272,178 294,196 310,226 L332,262 C338,272 325,282 315,274 L282,238
+               L264,306 L310,490 L262,490 L226,356 L168,490 L118,490
+               L174,316 L166,242 L116,282 C106,290 95,278 102,268 L146,204
+               C164,178 188,166 212,158 L216,144
+               C210,136 208,125 210,114 C212,101 222,92 236,92 Z"
+            fill="url(#${uid}_body)" stroke="url(#${uid}_rim)" stroke-width="2" stroke-linejoin="round"/>
+    `;
+
+    // 4. Guardian — Upright broad-shouldered silhouette framed by thin orbital arc
+    const guardian = `
+      <circle cx="210" cy="210" r="150" fill="url(#${uid}_halo)"/>
+      <circle cx="210" cy="210" r="132" fill="none" stroke="url(#${uid}_rim)" stroke-width="1.2" opacity="0.28"/>
+      <path d="M210,80
+               C227,80 239,93 239,110 C239,124 231,136 222,141
+               L226,154 C260,164 286,184 294,212 L302,312 C302,324 288,328 282,318 L268,242
+               L260,330 L270,490 L226,490 L214,352 L206,352 L194,490 L150,490
+               L160,330 L152,242 L138,318 C132,328 118,324 118,312 L126,212
+               C134,184 160,164 194,154 L198,141
+               C189,136 181,124 181,110 C181,93 193,80 210,80 Z"
+            fill="url(#${uid}_body)" stroke="url(#${uid}_rim)" stroke-width="2" stroke-linejoin="round"/>
+    `;
+
+    // 5. Monolith — Tall lone male shadow centered in a vertical spotlight column
+    const monolith = `
+      <polygon points="118,0 302,0 340,490 80,490" fill="url(#${uid}_halo)" opacity="0.52"/>
+      <path d="M210,94
+               C225,94 236,106 236,122 C236,135 229,146 221,150
+               L225,164 C252,172 272,190 278,220 L282,328 L256,336 L262,490
+               L222,490 L213,360 L207,360 L198,490 L158,490 L164,336 L138,328 L142,220
+               C148,190 168,172 195,164 L199,150
+               C191,146 184,135 184,122 C184,106 195,94 210,94 Z"
+            fill="url(#${uid}_body)" stroke="url(#${uid}_rim)" stroke-width="1.9" stroke-linejoin="round"/>
+    `;
+
+    const map = { sentinel, architect, striker, guardian, monolith };
+    const body = map[key] || sentinel;
+    return `<svg viewBox="0 0 400 490" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${body}</svg>`;
   }
 
-  function buildSectionHeader(section, theme) {
+  /* --------------------------------------------------------------------------
+     SHARED BUILDERS
+     ------------------------------------------------------------------------ */
+  function buildSectionHeader(section) {
     if (!isNonEmpty(section.title) && !isNonEmpty(section.kicker) && !isNonEmpty(section.subtitle)) {
       return null;
     }
     return el("div", { className: "section-header" }, [
-      el("div", { className: "section-heading-group" }, [
-        isNonEmpty(section.kicker)
-          ? el("div", { className: "section-kicker" }, [el("span", { text: section.kicker })])
-          : null,
-        isNonEmpty(section.title) ? el("h2", { className: "section-title", text: section.title }) : null,
-        isNonEmpty(section.subtitle)
-          ? el("p", { className: "section-subtitle", text: section.subtitle })
-          : null,
-      ]),
-      buildHeroGuide(section.heroGuide, theme),
+      isNonEmpty(section.kicker) ? el("p", { className: "section-kicker", text: section.kicker }) : null,
+      isNonEmpty(section.title) ? el("h2", { className: "section-title", text: section.title }) : null,
+      isNonEmpty(section.subtitle) ? el("p", { className: "section-subtitle", text: section.subtitle }) : null,
     ]);
   }
 
@@ -292,14 +306,14 @@
     );
   }
 
-  function withGlare(cardNode) {
-    cardNode.classList.add("tilt-card");
-    cardNode.appendChild(el("span", { className: "tilt-glare", "aria-hidden": "true" }));
-    return cardNode;
+  function withGlare(node) {
+    node.classList.add("tilt-card");
+    node.appendChild(el("span", { className: "tilt-glare", "aria-hidden": "true" }));
+    return node;
   }
 
   /* --------------------------------------------------------------------------
-     SECTION RENDERERS (8 reusable layout types)
+     SECTION RENDERERS (8 reusable types)
      ------------------------------------------------------------------------ */
   function renderHeroSection(section, theme) {
     const item = section.items[0];
@@ -318,7 +332,7 @@
       actions.push(
         el("a", buildLinkAttrs(item.secondaryAction.url, "btn btn-secondary"), [
           el("span", { html: getIcon(item.secondaryAction.icon || "arrowDown") }),
-          item.secondaryAction.label || "Explore",
+          item.secondaryAction.label || "Projects",
         ])
       );
     }
@@ -336,45 +350,36 @@
       (h) => h && isNonEmpty(h.value) && isNonEmpty(h.label)
     );
 
-    const hero = (DATA.heroes && DATA.heroes[section.heroGuide]) || { emblem: "solaris" };
-
-    const crestPanel = withGlare(
-      el("div", { className: "comic-panel hero-crest-panel" }, [
-        el("div", { className: "hero-emblem-stage" }, [
-          el("div", { className: "hero-orbit-ring", "aria-hidden": "true" }),
-          el("div", { className: "hero-orbit-ring hero-orbit-ring-inner", "aria-hidden": "true" }),
+    // Displate-style framed metal poster with anonymous male hero shadow silhouette
+    const posterCard = withGlare(
+      el("div", { className: "poster-frame" }, [
+        el("div", { className: "poster-canvas" }, [
           el("div", {
-            className: "hero-emblem-core",
-            html: getEmblemSvg(hero.emblem || "solaris", theme.from, theme.to),
+            className: "poster-silhouette",
+            html: getSilhouetteSvg(section.silhouette || "sentinel", theme.from, theme.to),
           }),
-        ]),
-        highlights.length
-          ? el(
-              "div",
-              { className: "hero-stats-row" },
-              highlights.map((h) =>
-                el("div", { className: "hero-stat" }, [
-                  el("span", { className: "hero-stat-val", text: h.value }),
-                  el("span", { className: "hero-stat-label", text: h.label }),
-                ])
+          highlights.length
+            ? el(
+                "div",
+                { className: "poster-stats-bar" },
+                highlights.map((h) =>
+                  el("div", { className: "hero-stat" }, [
+                    el("span", { className: "hero-stat-val", text: h.value }),
+                    el("span", { className: "hero-stat-label", text: h.label }),
+                  ])
+                )
               )
-            )
-          : null,
+            : null,
+        ]),
       ])
     );
 
     return el("div", { className: "hero-wrapper" }, [
-      el("div", {
-        className: "hero-skyline",
-        "aria-hidden": "true",
-        html: getSkylineSvg(theme.from, theme.to),
-      }),
+      el("div", { className: "hero-backdrop-glow", "aria-hidden": "true" }),
       el("div", { className: "section-inner" }, [
         el("div", { className: "hero-grid" }, [
           el("div", { className: "hero-copy" }, [
-            isNonEmpty(item.kicker)
-              ? el("div", { className: "section-kicker" }, [el("span", { text: item.kicker })])
-              : null,
+            isNonEmpty(item.kicker) ? el("p", { className: "section-kicker", text: item.kicker }) : null,
             isNonEmpty(item.name) ? el("h1", { className: "hero-name", text: item.name }) : null,
             isNonEmpty(item.role) ? el("p", { className: "hero-role", text: item.role }) : null,
             isNonEmpty(item.location)
@@ -383,22 +388,18 @@
                   item.location,
                 ])
               : null,
-            isNonEmpty(item.summary)
-              ? el("p", { className: "hero-summary", text: item.summary })
-              : null,
+            isNonEmpty(item.summary) ? el("p", { className: "hero-summary", text: item.summary }) : null,
             actions.length ? el("div", { className: "hero-actions" }, actions) : null,
             quickLinks.length ? el("div", { className: "hero-quick-links" }, quickLinks) : null,
           ]),
-          crestPanel,
+          posterCard,
         ]),
       ]),
     ]);
   }
 
   function renderTextSection(section) {
-    const valid = section.items.filter(
-      (i) => i && (isNonEmpty(i.heading) || isNonEmpty(i.body))
-    );
+    const valid = section.items.filter((i) => i && (isNonEmpty(i.heading) || isNonEmpty(i.body)));
     if (!valid.length) return null;
 
     return el(
@@ -409,10 +410,8 @@
           (m) => m && isNonEmpty(m.label) && isNonEmpty(m.value)
         );
         return withGlare(
-          el("article", { className: "comic-panel text-panel reveal-item" }, [
-            isNonEmpty(item.heading)
-              ? el("h3", { className: "text-heading", text: item.heading })
-              : null,
+          el("article", { className: "metal-panel text-panel reveal-item" }, [
+            isNonEmpty(item.heading) ? el("h3", { className: "text-heading", text: item.heading }) : null,
             isNonEmpty(item.body) ? el("p", { className: "text-body", text: item.body }) : null,
             buildTags(item.tags),
             meta.length
@@ -434,40 +433,28 @@
   }
 
   function renderTimelineSection(section) {
-    const valid = section.items.filter(
-      (i) => i && (isNonEmpty(i.title) || isNonEmpty(i.description))
-    );
+    const valid = section.items.filter((i) => i && (isNonEmpty(i.title) || isNonEmpty(i.description)));
     if (!valid.length) return null;
 
     return el(
       "div",
       { className: "timeline-list" },
       valid.map((item) =>
-        el("article", { className: "comic-panel timeline-item reveal-item" }, [
+        el("article", { className: "metal-panel timeline-item reveal-item" }, [
           el("span", { className: "timeline-node", "aria-hidden": "true" }),
           el("div", { className: "timeline-top" }, [
             el("div", {}, [
-              isNonEmpty(item.title)
-                ? el("h3", { className: "timeline-title", text: item.title })
-                : null,
-              isNonEmpty(item.organization)
-                ? el("p", { className: "timeline-org", text: item.organization })
-                : null,
+              isNonEmpty(item.title) ? el("h3", { className: "timeline-title", text: item.title }) : null,
+              isNonEmpty(item.organization) ? el("p", { className: "timeline-org", text: item.organization }) : null,
             ]),
             isNonEmpty(item.period) || isNonEmpty(item.badge)
               ? el("div", { className: "timeline-pills" }, [
-                  isNonEmpty(item.period)
-                    ? el("span", { className: "timeline-period", text: item.period })
-                    : null,
-                  isNonEmpty(item.badge)
-                    ? el("span", { className: "timeline-badge", text: item.badge })
-                    : null,
+                  isNonEmpty(item.period) ? el("span", { className: "timeline-period", text: item.period }) : null,
+                  isNonEmpty(item.badge) ? el("span", { className: "timeline-badge", text: item.badge }) : null,
                 ])
               : null,
           ]),
-          isNonEmpty(item.description)
-            ? el("p", { className: "timeline-desc", text: item.description })
-            : null,
+          isNonEmpty(item.description) ? el("p", { className: "timeline-desc", text: item.description }) : null,
           buildTags(item.tags),
         ])
       )
@@ -475,9 +462,7 @@
   }
 
   function renderCardsSection(section) {
-    const valid = section.items.filter(
-      (i) => i && (isNonEmpty(i.title) || isNonEmpty(i.description))
-    );
+    const valid = section.items.filter((i) => i && (isNonEmpty(i.title) || isNonEmpty(i.description)));
     if (!valid.length) return null;
 
     const opts = section.layoutOptions || {};
@@ -485,7 +470,6 @@
     const initialCount = Number(opts.initialCount || DATA.meta.defaultShowMoreCount || 6);
     const colsClass = opts.columns === 2 ? "cards-grid cols-2" : "cards-grid";
 
-    // Collect unique tags for filter buttons
     const tagSet = new Set();
     valid.forEach((item) => {
       if (Array.isArray(item.tags)) {
@@ -521,29 +505,21 @@
         el(
           "article",
           {
-            className: "comic-panel card-item reveal-item",
+            className: "metal-panel card-item reveal-item",
             "data-tags": (item.tags || []).map((t) => String(t).trim()).join("||"),
           },
           [
             isNonEmpty(item.date) || isNonEmpty(item.highlight)
               ? el("div", { className: "card-top" }, [
-                  isNonEmpty(item.date)
-                    ? el("span", { className: "card-date", text: item.date })
-                    : el("span"),
+                  isNonEmpty(item.date) ? el("span", { className: "card-date", text: item.date }) : el("span"),
                   isNonEmpty(item.highlight)
-                    ? el("span", { className: "card-highlight" }, [
-                        el("span", { text: item.highlight }),
-                      ])
+                    ? el("span", { className: "card-highlight", text: item.highlight })
                     : null,
                 ])
               : null,
             isNonEmpty(item.title) ? el("h3", { className: "card-title", text: item.title }) : null,
-            isNonEmpty(item.subtitle)
-              ? el("p", { className: "card-subtitle", text: item.subtitle })
-              : null,
-            isNonEmpty(item.description)
-              ? el("p", { className: "card-desc", text: item.description })
-              : null,
+            isNonEmpty(item.subtitle) ? el("p", { className: "card-subtitle", text: item.subtitle }) : null,
+            isNonEmpty(item.description) ? el("p", { className: "card-desc", text: item.description }) : null,
             buildTags(item.tags),
             links.length ? el("div", { className: "card-links" }, links) : null,
           ]
@@ -556,8 +532,7 @@
     function updateVisibility() {
       const matching = cardNodes.filter((card) => {
         if (activeTag === "All") return true;
-        const tags = (card.getAttribute("data-tags") || "").split("||");
-        return tags.includes(activeTag);
+        return (card.getAttribute("data-tags") || "").split("||").includes(activeTag);
       });
 
       const limit = expanded ? matching.length : initialCount;
@@ -618,13 +593,11 @@
       el("div", { className: "power-badge reveal-item" }, [
         el("span", { className: "power-badge-dot", "aria-hidden": "true" }),
         el("span", { text: item.label }),
-        isNonEmpty(item.value)
-          ? el("span", { className: "power-badge-value", text: item.value })
-          : null,
+        isNonEmpty(item.value) ? el("span", { className: "power-badge-value", text: item.value }) : null,
       ]);
 
     if (!hasCategories) {
-      return el("div", { className: "comic-panel badge-group" }, [
+      return el("div", { className: "metal-panel badge-group" }, [
         el("div", { className: "badges-grid" }, valid.map(renderBadge)),
       ]);
     }
@@ -640,7 +613,7 @@
       "div",
       { className: "badges-groups" },
       Array.from(groups.entries()).map(([cat, list]) =>
-        el("div", { className: "comic-panel badge-group reveal-item" }, [
+        el("div", { className: "metal-panel badge-group reveal-item" }, [
           el("h3", { className: "badge-group-title", text: cat }),
           el("div", { className: "badges-grid" }, list.map(renderBadge)),
         ])
@@ -660,40 +633,25 @@
       valid.map((item) => {
         const media = el("div", { className: "gallery-media" });
         if (isNonEmpty(item.image) && getSafeUrl(item.image)) {
-          const img = el("img", {
-            src: getSafeUrl(item.image),
-            alt: item.title || "Gallery item",
-            loading: "lazy",
-          });
+          const img = el("img", { src: getSafeUrl(item.image), alt: item.title || "Gallery item", loading: "lazy" });
           img.addEventListener("error", () => {
             img.remove();
-            media.appendChild(el("span", { html: getIcon(item.isVideo ? "play" : "spark") }));
+            media.appendChild(el("span", { html: getIcon(item.isVideo ? "play" : "external") }));
           });
           media.appendChild(img);
         } else {
-          media.appendChild(el("span", { html: getIcon(item.isVideo ? "play" : "spark") }));
+          media.appendChild(el("span", { html: getIcon(item.isVideo ? "play" : "external") }));
         }
-
-        if (item.isVideo) {
-          media.appendChild(
-            el("span", { className: "gallery-play", html: getIcon("play") })
-          );
-        }
+        if (item.isVideo) media.appendChild(el("span", { className: "gallery-play", html: getIcon("play") }));
 
         return el(
           "button",
-          {
-            type: "button",
-            className: "comic-panel gallery-card reveal-item",
-            onClick: () => openLightbox(item),
-          },
+          { type: "button", className: "metal-panel gallery-card reveal-item", onClick: () => openLightbox(item) },
           [
             media,
             el("div", { className: "gallery-meta" }, [
               isNonEmpty(item.title) ? el("h3", { className: "gallery-title", text: item.title }) : null,
-              isNonEmpty(item.caption)
-                ? el("p", { className: "gallery-caption", text: item.caption })
-                : null,
+              isNonEmpty(item.caption) ? el("p", { className: "gallery-caption", text: item.caption }) : null,
               buildTags(item.tags),
             ]),
           ]
@@ -703,9 +661,7 @@
   }
 
   function renderLinksSection(section) {
-    const valid = section.items.filter(
-      (i) => i && isNonEmpty(i.label) && getSafeUrl(i.url)
-    );
+    const valid = section.items.filter((i) => i && isNonEmpty(i.label) && getSafeUrl(i.url));
     if (!valid.length) return null;
 
     return el(
@@ -713,18 +669,14 @@
       { className: "links-grid" },
       valid.map((item) =>
         withGlare(
-          el("a", buildLinkAttrs(item.url, "comic-panel link-tile reveal-item"), [
+          el("a", buildLinkAttrs(item.url, "metal-panel link-tile reveal-item"), [
             el("span", { className: "link-icon-wrap", html: getIcon(item.icon || "external") }),
             el("div", { className: "link-info" }, [
               el("div", { className: "link-label-row" }, [
                 el("span", { className: "link-label", text: item.label }),
-                isNonEmpty(item.badge)
-                  ? el("span", { className: "link-badge", text: item.badge })
-                  : null,
+                isNonEmpty(item.badge) ? el("span", { className: "link-badge", text: item.badge }) : null,
               ]),
-              isNonEmpty(item.handle)
-                ? el("span", { className: "link-handle", text: item.handle })
-                : null,
+              isNonEmpty(item.handle) ? el("span", { className: "link-handle", text: item.handle }) : null,
             ]),
             el("span", { className: "link-arrow", html: getIcon("arrowUpRight") }),
           ])
@@ -747,7 +699,7 @@
         text: "Copy",
         onClick: () => {
           navigator.clipboard?.writeText(item.email).then(() => {
-            copyBtn.textContent = "Copied!";
+            copyBtn.textContent = "Copied";
             setTimeout(() => {
               copyBtn.textContent = "Copy";
             }, 1500);
@@ -760,11 +712,7 @@
             el("span", { html: getIcon("mail") }),
             el("div", {}, [
               el("span", { className: "contact-channel-label", text: "Email" }),
-              el("a", {
-                className: "contact-channel-val",
-                href: `mailto:${item.email}`,
-                text: item.email,
-              }),
+              el("a", { className: "contact-channel-val", href: `mailto:${item.email}`, text: item.email }),
             ]),
           ]),
           copyBtn,
@@ -804,20 +752,16 @@
       );
     }
 
-    const infoPanel = el("div", { className: "comic-panel contact-info-panel reveal-item" }, [
+    const infoPanel = el("div", { className: "metal-panel contact-info-panel reveal-item" }, [
       el("div", { className: "contact-channels" }, channels),
-      isNonEmpty(item.availabilityNote)
-        ? el("p", { className: "contact-note", text: item.availabilityNote })
-        : null,
+      isNonEmpty(item.availabilityNote) ? el("p", { className: "contact-note", text: item.availabilityNote }) : null,
     ]);
 
-    if (!isNonEmpty(item.email)) {
-      return infoPanel;
-    }
+    if (!isNonEmpty(item.email)) return infoPanel;
 
     const status = el("p", { className: "contact-status", role: "status", "aria-live": "polite" });
     const nameInput = el("input", { type: "text", id: "contact-name", required: true, placeholder: "Your name" });
-    const subjectInput = el("input", { type: "text", id: "contact-subject", placeholder: "Opportunity / Project inquiry" });
+    const subjectInput = el("input", { type: "text", id: "contact-subject", placeholder: "Role / Collaboration inquiry" });
     const msgInput = el("textarea", { id: "contact-msg", required: true, placeholder: "Write a short message..." });
 
     const form = el(
@@ -827,38 +771,26 @@
         onSubmit: (e) => {
           e.preventDefault();
           const subj = encodeURIComponent(
-            subjectInput.value.trim() || `Portfolio message from ${nameInput.value.trim()}`
+            subjectInput.value.trim() || `Portfolio inquiry from ${nameInput.value.trim()}`
           );
-          const body = encodeURIComponent(
-            `Hi,\n\n${msgInput.value.trim()}\n\n— ${nameInput.value.trim()}`
-          );
+          const body = encodeURIComponent(`Hi,\n\n${msgInput.value.trim()}\n\n— ${nameInput.value.trim()}`);
           window.location.href = `mailto:${item.email}?subject=${subj}&body=${body}`;
           status.textContent = "Opening your email client...";
         },
       },
       [
-        el("div", { className: "form-field" }, [
-          el("label", { for: "contact-name", text: "Name" }),
-          nameInput,
-        ]),
-        el("div", { className: "form-field" }, [
-          el("label", { for: "contact-subject", text: "Subject" }),
-          subjectInput,
-        ]),
-        el("div", { className: "form-field" }, [
-          el("label", { for: "contact-msg", text: "Message" }),
-          msgInput,
-        ]),
+        el("div", { className: "form-field" }, [el("label", { for: "contact-name", text: "Name" }), nameInput]),
+        el("div", { className: "form-field" }, [el("label", { for: "contact-subject", text: "Subject" }), subjectInput]),
+        el("div", { className: "form-field" }, [el("label", { for: "contact-msg", text: "Message" }), msgInput]),
         el("button", { type: "submit", className: "btn btn-primary" }, [
           el("span", { html: getIcon("send") }),
-          "Send Dispatch",
+          "Send Message",
         ]),
         status,
       ]
     );
 
-    const formPanel = el("div", { className: "comic-panel contact-form-panel reveal-item" }, [form]);
-
+    const formPanel = el("div", { className: "metal-panel contact-form-panel reveal-item" }, [form]);
     return el("div", { className: "contact-grid" }, [infoPanel, formPanel]);
   }
 
@@ -887,9 +819,7 @@
     if (!lightbox) return;
     lightboxMedia.innerHTML = "";
     if (isNonEmpty(item.image) && getSafeUrl(item.image)) {
-      lightboxMedia.appendChild(
-        el("img", { src: getSafeUrl(item.image), alt: item.title || "Preview" })
-      );
+      lightboxMedia.appendChild(el("img", { src: getSafeUrl(item.image), alt: item.title || "Preview" }));
     }
     lightboxTitle.textContent = item.title || "";
     lightboxDesc.textContent = item.caption || item.description || "";
@@ -921,36 +851,23 @@
   });
 
   /* --------------------------------------------------------------------------
-     BUILD PAGE FROM content.js
+     BUILD SITE FROM content.js
      ------------------------------------------------------------------------ */
   function buildSite() {
     const meta = DATA.meta || {};
     document.title = meta.siteTitle || "Portfolio";
 
-    // Intro overlay
-    const introEmblem = document.getElementById("intro-emblem");
     const introStamp = document.getElementById("intro-stamp");
     const introTitle = document.getElementById("intro-title");
     const introSubtitle = document.getElementById("intro-subtitle");
-    if (introEmblem) introEmblem.innerHTML = getEmblemSvg(meta.brandEmblem || "solaris", "#e63946", "#ff6b00");
-    if (introStamp) introStamp.textContent = meta.introStamp || "ISSUE #01";
+    if (introStamp) introStamp.textContent = meta.introStamp || "PORTFOLIO";
     if (introTitle) introTitle.textContent = meta.introTitle || meta.brandName || "Portfolio";
     if (introSubtitle) introSubtitle.textContent = meta.introSubtitle || "";
 
-    // Header brand
-    const brandEmblem = document.getElementById("brand-emblem");
+    const brandMark = document.getElementById("brand-mark");
     const brandText = document.getElementById("brand-text");
-    if (brandEmblem) {
-      brandEmblem.innerHTML = getEmblemSvg(meta.brandEmblem || "solaris", "#e63946", "#ff6b00");
-    }
-    if (brandText) {
-      brandText.textContent = "";
-      brandText.appendChild(document.createTextNode(meta.brandName || "Portfolio"));
-      if (isNonEmpty(meta.brandSuffix)) {
-        brandText.appendChild(document.createTextNode(" "));
-        brandText.appendChild(el("span", { text: meta.brandSuffix }));
-      }
-    }
+    if (brandMark) brandMark.textContent = meta.brandInitials || "PF";
+    if (brandText) brandText.textContent = meta.brandName || "Portfolio";
 
     const main = document.getElementById("main-content");
     const navList = document.getElementById("nav-links");
@@ -970,14 +887,20 @@
       const bodyNode = renderer(section, theme);
       if (!bodyNode) return;
 
+      const bgSilhouette =
+        section.type !== "hero" && section.silhouette && section.silhouette !== "none"
+          ? el("div", {
+              className: "section-silhouette-bg",
+              "aria-hidden": "true",
+              html: getSilhouetteSvg(section.silhouette, theme.from, theme.to),
+            })
+          : null;
+
       const sectionEl = el(
         "section",
         {
           id: section.id,
           className: `portfolio-section section-${section.type}`,
-          "data-theme-from": theme.from,
-          "data-theme-to": theme.to,
-          "data-theme-glow": theme.glow,
           style: {
             "--sec-from": theme.from,
             "--sec-to": theme.to,
@@ -986,34 +909,23 @@
         },
         section.type === "hero"
           ? [bodyNode]
-          : [el("div", { className: "section-inner" }, [buildSectionHeader(section, theme), bodyNode])]
+          : [bgSilhouette, el("div", { className: "section-inner" }, [buildSectionHeader(section), bodyNode])]
       );
 
       main.appendChild(sectionEl);
       state.renderedSections.push({ section, element: sectionEl, theme });
 
-      // Add auto-generated nav item
-      const label = section.navLabel || section.title || section.id;
       const navLink = el("a", {
         className: "nav-link",
         href: `#${section.id}`,
-        text: label,
+        text: section.navLabel || section.title || section.id,
         "data-target": section.id,
-        style: {
-          "--sec-from": theme.from,
-          "--sec-to": theme.to,
-          "--sec-glow": theme.glow,
-        },
       });
       navList.appendChild(el("li", {}, [navLink]));
     });
 
-    // Set initial theme to first visible section
-    if (state.renderedSections.length) {
-      setRootTheme(state.renderedSections[0].theme);
-    }
+    if (state.renderedSections.length) setRootTheme(state.renderedSections[0].theme);
 
-    // Footer
     const footerInner = document.getElementById("footer-inner");
     if (footerInner) {
       const year = new Date().getFullYear();
@@ -1024,14 +936,12 @@
           text: `© ${year} ${meta.copyrightName || meta.brandName || "Portfolio"} — ${meta.footerTagline || ""}`.trim(),
         })
       );
-      footerInner.appendChild(
-        el("a", { className: "footer-top-btn", href: "#hero", text: "Back to Top ↑" })
-      );
+      footerInner.appendChild(el("a", { className: "footer-top-btn", href: "#hero", text: "Back to Top ↑" }));
     }
   }
 
   /* --------------------------------------------------------------------------
-     MOBILE NAV & SCROLL SPY
+     NAVIGATION & SCROLL-SPY
      ------------------------------------------------------------------------ */
   function setupNavigation() {
     const toggle = document.getElementById("nav-toggle");
@@ -1059,13 +969,12 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       if (progressBar) progressBar.style.width = `${pct}%`;
-      header?.classList.toggle("is-scrolled", scrollTop > 24);
+      header?.classList.toggle("is-scrolled", scrollTop > 20);
     };
 
     window.addEventListener("scroll", updateScrollUI, { passive: true });
     updateScrollUI();
 
-    // IntersectionObserver for active section highlight & theme shift
     if ("IntersectionObserver" in window && state.renderedSections.length) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1074,7 +983,6 @@
             const id = entry.target.id;
             const found = state.renderedSections.find((s) => s.element.id === id);
             if (!found) return;
-
             setRootTheme(found.theme);
             navLinks.forEach((lnk) => {
               lnk.classList.toggle("is-active", lnk.getAttribute("data-target") === id);
@@ -1088,7 +996,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     3D CARD TILT & SPECULAR GLARE
+     SUBTLE 3D METAL TILT & SHEEN
      ------------------------------------------------------------------------ */
   function setupTilt() {
     if (REDUCED_MOTION) return;
@@ -1098,9 +1006,9 @@
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
-        const rotY = (px - 0.5) * 9;
-        const rotX = (0.5 - py) * 9;
-        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        const rotY = (px - 0.5) * 6;
+        const rotX = (0.5 - py) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
         card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
         card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
       });
@@ -1111,7 +1019,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     CANVAS PARTICLE SPARKS, MOUSE TRAIL & CLICK BURSTS
+     ATMOSPHERIC CINEMA EMBERS & DUST MOTES (subtle, executive mood)
      ------------------------------------------------------------------------ */
   function setupCanvasFx() {
     if (REDUCED_MOTION) return;
@@ -1129,140 +1037,48 @@
     };
     window.addEventListener("resize", resize);
 
-    // Subtle ambient drifting sparks
-    const count = Math.min(34, Math.max(16, Math.floor(w / 45)));
+    const count = Math.min(28, Math.max(12, Math.floor(w / 56)));
     state.particles = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -0.18 - Math.random() * 0.42,
-      r: 1 + Math.random() * 1.9,
-      alpha: 0.16 + Math.random() * 0.35,
-      useTo: Math.random() > 0.5,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -0.14 - Math.random() * 0.3,
+      r: 0.8 + Math.random() * 1.6,
+      alpha: 0.1 + Math.random() * 0.28,
+      useTo: Math.random() > 0.55,
     }));
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        if (e.pointerType !== "mouse") return;
-        state.sparks.push({
-          x: e.clientX,
-          y: e.clientY,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: (Math.random() - 0.5) * 1.4,
-          life: 1,
-          r: 1.5 + Math.random() * 1.8,
-          color: Math.random() > 0.5 ? state.activeTheme.from : state.activeTheme.to,
-        });
-        if (state.sparks.length > 60) state.sparks.shift();
-      },
-      { passive: true }
-    );
-
-    const words = DATA.meta.burstWords || ["ZAP!", "POW!", "FLASH!"];
-    window.addEventListener("click", (e) => {
-      // Spawn particle burst
-      for (let i = 0; i < 12; i++) {
-        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
-        const speed = 1.6 + Math.random() * 3.2;
-        state.sparks.push({
-          x: e.clientX,
-          y: e.clientY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          r: 1.8 + Math.random() * 2.2,
-          color: i % 2 === 0 ? state.activeTheme.from : state.activeTheme.to,
-        });
-      }
-
-      // Subtle comic word burst (skip form controls)
-      if (
-        DATA.meta.enableClickBursts !== false &&
-        !e.target.closest("input, textarea, select, label, button[type='submit']")
-      ) {
-        const burst = el("span", {
-          className: "comic-burst",
-          text: words[Math.floor(Math.random() * words.length)],
-          style: {
-            left: `${e.clientX}px`,
-            top: `${e.clientY}px`,
-            "--burst-from": state.activeTheme.from,
-            "--burst-to": state.activeTheme.to,
-          },
-        });
-        document.body.appendChild(burst);
-
-        if (HAS_GSAP) {
-          window.gsap
-            .timeline({ onComplete: () => burst.remove() })
-            .to(burst, { scale: 1, y: -18, rotation: (Math.random() - 0.5) * 20, duration: 0.22, ease: "back.out(2)" })
-            .to(burst, { opacity: 0, y: -42, scale: 0.85, duration: 0.38, ease: "power2.in" });
-        } else {
-          burst.animate(
-            [
-              { transform: "translate(-50%, -50%) scale(0.4) rotate(-8deg)", opacity: 1 },
-              { transform: "translate(-50%, -85%) scale(1) rotate(6deg)", opacity: 1, offset: 0.35 },
-              { transform: "translate(-50%, -130%) scale(0.85) rotate(10deg)", opacity: 0 },
-            ],
-            { duration: 600, easing: "ease-out" }
-          ).onfinish = () => burst.remove();
-        }
-      }
-    });
 
     let rafId = 0;
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
-
       state.particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        if (p.y < -8) {
-          p.y = h + 8;
+        if (p.y < -6) {
+          p.y = h + 6;
           p.x = Math.random() * w;
         }
-        if (p.x < -8) p.x = w + 8;
-        if (p.x > w + 8) p.x = -8;
+        if (p.x < -6) p.x = w + 6;
+        if (p.x > w + 6) p.x = -6;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.useTo ? state.activeTheme.to : state.activeTheme.from;
         ctx.globalAlpha = p.alpha;
         ctx.fill();
       });
-
-      for (let i = state.sparks.length - 1; i >= 0; i--) {
-        const s = state.sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.life -= 0.032;
-        if (s.life <= 0) {
-          state.sparks.splice(i, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.globalAlpha = s.life * 0.75;
-        ctx.fill();
-      }
-
       ctx.globalAlpha = 1;
       rafId = requestAnimationFrame(tick);
     };
 
     tick();
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        cancelAnimationFrame(rafId);
-      } else {
-        tick();
-      }
+      if (document.hidden) cancelAnimationFrame(rafId);
+      else tick();
     });
   }
 
   /* --------------------------------------------------------------------------
-     PAGE-FLIP INTRO (< 2s) & GSAP SCROLL CHOREOGRAPHY
+     CINEMATIC SHUTTER INTRO (< 1.5s) & GSAP SCROLL CHOREOGRAPHY
      ------------------------------------------------------------------------ */
   function runAnimations() {
     const intro = document.getElementById("intro-overlay");
@@ -1272,8 +1088,7 @@
     }
 
     if (!HAS_GSAP) {
-      // Quick CSS fallback dismissal
-      setTimeout(() => intro.classList.add("is-hidden"), 600);
+      setTimeout(() => intro.classList.add("is-hidden"), 500);
       return;
     }
 
@@ -1287,48 +1102,40 @@
       },
     });
 
-    tl.from(".intro-card", { scale: 0.86, opacity: 0, duration: 0.36, ease: "back.out(1.6)" })
-      .to(".intro-page-front", {
-        rotateY: -102,
-        opacity: 0,
-        duration: 0.72,
-        delay: 0.32,
-        ease: "power3.inOut",
-      })
-      .to(intro, { opacity: 0, duration: 0.25, ease: "power2.out" }, "-=0.22");
-
-    // Hero entrance
-    gsap.from(".hero-copy > *", {
-      y: 26,
+    tl.from(".intro-center > *", {
+      y: 14,
       opacity: 0,
-      duration: 0.65,
+      duration: 0.34,
+      stagger: 0.05,
+      ease: "power2.out",
+    })
+      .to(".intro-center", { opacity: 0, scale: 1.04, duration: 0.28, delay: 0.28, ease: "power2.in" })
+      .to(".intro-shutter-top", { yPercent: -102, duration: 0.56, ease: "power4.inOut" }, "-=0.06")
+      .to(".intro-shutter-bottom", { yPercent: 102, duration: 0.56, ease: "power4.inOut" }, "<");
+
+    // Hero staggered reveal
+    gsap.from(".hero-copy > *", {
+      y: 22,
+      opacity: 0,
+      duration: 0.72,
       stagger: 0.07,
-      delay: 0.85,
+      delay: 0.78,
       ease: "power3.out",
     });
-    gsap.from(".hero-crest-panel", {
-      scale: 0.9,
+    gsap.from(".poster-frame", {
+      y: 28,
+      scale: 0.96,
       opacity: 0,
-      duration: 0.75,
-      delay: 0.95,
-      ease: "back.out(1.4)",
+      duration: 0.9,
+      delay: 0.85,
+      ease: "power3.out",
     });
 
     if (!HAS_SCROLLTRIGGER) return;
 
-    // Parallax skyline depth
-    gsap.to(".skyline-layer-far", {
-      y: 55,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".section-hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-    gsap.to(".skyline-layer-near", {
-      y: 26,
+    // Subtle parallax drift on hero poster silhouette
+    gsap.to(".poster-silhouette", {
+      y: -24,
       ease: "none",
       scrollTrigger: {
         trigger: ".section-hero",
@@ -1338,37 +1145,48 @@
       },
     });
 
-    // Reveal items per section
+    // Parallax & soft reveal on every section silhouette & content panel
     state.renderedSections.forEach(({ element }) => {
       if (element.classList.contains("section-hero")) return;
+
+      const sil = element.querySelector(".section-silhouette-bg");
+      if (sil) {
+        gsap.fromTo(
+          sil,
+          { y: 36 },
+          {
+            y: -36,
+            ease: "none",
+            scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: true },
+          }
+        );
+      }
+
       const header = element.querySelector(".section-header");
       if (header) {
         gsap.from(header, {
-          y: 24,
+          y: 20,
           opacity: 0,
-          duration: 0.55,
+          duration: 0.58,
           ease: "power2.out",
-          scrollTrigger: { trigger: element, start: "top 82%", once: true },
+          scrollTrigger: { trigger: element, start: "top 84%", once: true },
         });
       }
 
       const items = element.querySelectorAll(".reveal-item");
       if (items.length) {
         gsap.from(items, {
-          y: 22,
+          y: 20,
           opacity: 0,
-          duration: 0.5,
-          stagger: 0.06,
+          duration: 0.55,
+          stagger: 0.055,
           ease: "power2.out",
-          scrollTrigger: { trigger: element, start: "top 78%", once: true },
+          scrollTrigger: { trigger: element, start: "top 80%", once: true },
         });
       }
     });
   }
 
-  /* --------------------------------------------------------------------------
-     BOOT
-     ------------------------------------------------------------------------ */
   function init() {
     buildSite();
     setupNavigation();

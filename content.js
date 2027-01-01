@@ -2,53 +2,55 @@
  * ============================================================================
  *  DYNAMIC PORTFOLIO DATA  —  content.js
  * ============================================================================
- *  ALL personal info, sections, links, projects, themes, and hero guides live
- *  here. Nothing personal is hard-coded in index.html.
+ *  ALL personal info, sections, links, projects, theme accents, and background
+ *  silhouette styles live here. Nothing personal is hard-coded in index.html.
  *
  *  HOW IT GROWS:
- *  - Add/reorder sections inside `sections` -> navigation, colors, hero guide,
- *    and animations update automatically.
+ *  - Add or reorder objects inside `sections` -> navigation, theme accents,
+ *    background male-hero silhouettes, and animations update automatically.
  *  - Set `visible: false` to hide any section without deleting its data.
- *  - Empty strings, empty arrays, or missing links are hidden automatically.
+ *  - Empty fields, missing URLs, or empty sections are hidden automatically.
  *  - Supported section types:
  *      "hero" | "text" | "timeline" | "cards" | "badges" |
  *      "gallery" | "links" | "contact"
+ *  - Supported background silhouette keys (anonymous original male shadows):
+ *      "sentinel" | "architect" | "striker" | "guardian" | "monolith" | "none"
  *
  *  ----------------------------------------------------------------------------
- *  EXAMPLE 1 — ADDING A NEW PROJECT (paste inside the "projects" section's `items`):
+ *  EXAMPLE 1 — ADDING A NEW PROJECT (inside the "projects" section's `items`):
  *  ----------------------------------------------------------------------------
  *  {
  *    title: "My New Project",
  *    date: "Jan 2027",
- *    subtitle: "Full-Stack Web App",
+ *    subtitle: "Backend API Service",
  *    description: "Short summary of what the project solves and how it works.",
  *    tags: ["Java", "Spring Boot", "PostgreSQL"],
  *    links: [
  *      { label: "GitHub", url: "https://github.com/Vigneshsakthivel07/My-New-Project", icon: "github" },
  *      { label: "Live Demo", url: "https://example.com", icon: "external" }
  *    ],
- *    highlight: "Featured" // Optional small comic corner badge
+ *    highlight: "Featured"
  *  }
  *
  *  ----------------------------------------------------------------------------
- *  EXAMPLE 2 — ADDING A NEW SECTION (paste anywhere inside `sections`):
+ *  EXAMPLE 2 — ADDING A NEW SECTION (anywhere inside `sections`):
  *  ----------------------------------------------------------------------------
  *  {
  *    id: "workshops",
  *    navLabel: "Workshops",
- *    kicker: "Issue #10 • Training",
- *    title: "Workshops & Talks",
- *    subtitle: "Hands-on sessions and technical talks attended or hosted.",
- *    type: "timeline",          // Any supported type listed above
- *    theme: "emerald",          // "crimson" | "cobalt" | "emerald" | "gold" OR { from: "#...", to: "#..." }
- *    heroGuide: "chronox",      // Pick any key from `heroes` below
+ *    kicker: "Chapter 11 • Training",
+ *    title: "Workshops & Seminars",
+ *    subtitle: "Technical sessions and hands-on labs attended.",
+ *    type: "timeline",
+ *    theme: "emerald",
+ *    silhouette: "architect",
  *    visible: true,
  *    items: [
  *      {
  *        title: "Cloud Architecture Bootcamp",
- *        organization: "Tech Community",
+ *        organization: "Developer Community",
  *        period: "Feb 2027",
- *        description: "Built serverless pipelines and automated deployments.",
+ *        description: "Hands-on serverless architecture and deployment automation.",
  *        tags: ["AWS", "Serverless"]
  *      }
  *    ]
@@ -58,190 +60,50 @@
 
 window.PORTFOLIO_DATA = {
   meta: {
-    siteTitle: "Vignesh Sakthivel — Software Developer Portfolio",
-    brandName: "Vignesh",
-    brandSuffix: "Origin",
-    brandEmblem: "solaris",
-    introStamp: "ORIGIN ISSUE #01",
+    siteTitle: "Vignesh Sakthivel — B.Tech IT Portfolio",
+    brandName: "Vignesh Sakthivel",
+    brandInitials: "VS",
+    introStamp: "B.TECH INFORMATION TECHNOLOGY",
     introTitle: "Vignesh Sakthivel",
     introSubtitle: "Software Developer • Java • Cloud • AI/ML",
-    footerTagline: "Built as an expanding comic-cinema engineering portfolio.",
+    footerTagline: "Software Developer Portfolio • Built to scale with new projects & milestones.",
     copyrightName: "Vignesh Sakthivel",
     defaultShowMoreCount: 6,
-    enableClickBursts: true,
-    burstWords: ["ZAP!", "POW!", "FLASH!", "BOOM!", "SPARK!"],
   },
 
   /**
-   * Shifting theme gradients used by sections.
+   * Displate-inspired metallic cinema rim-light themes.
    * Assign a preset name (e.g. "crimson") or a custom object { from, to, glow }.
    */
   themePresets: {
     crimson: {
-      name: "Crimson Flame",
-      from: "#e63946",
-      to: "#ff6b00",
-      glow: "rgba(255, 84, 38, 0.42)",
+      name: "Crimson Ember",
+      from: "#dc2626",
+      to: "#f97316",
+      glow: "rgba(220, 38, 38, 0.34)",
     },
     cobalt: {
-      name: "Cobalt Pulse",
+      name: "Steel Blue",
       from: "#2563eb",
-      to: "#7c3aed",
-      glow: "rgba(99, 102, 241, 0.42)",
+      to: "#6366f1",
+      glow: "rgba(59, 130, 246, 0.34)",
     },
     emerald: {
-      name: "Emerald Surge",
+      name: "Arc Teal",
       from: "#059669",
-      to: "#06b6d4",
-      glow: "rgba(6, 182, 212, 0.4)",
+      to: "#14b8a6",
+      glow: "rgba(20, 184, 166, 0.3)",
     },
     gold: {
-      name: "Solar Gold",
-      from: "#f59e0b",
-      to: "#ec4899",
-      glow: "rgba(245, 158, 11, 0.4)",
-    },
-  },
-
-  /**
-   * Original superhero guides (one distinct guide & effect per section).
-   * Emblems are rendered as original inline SVG art in script.js.
-   */
-  heroes: {
-    solaris: {
-      name: "Solaris",
-      role: "Origin Guide",
-      power: "Photon Surge",
-      effect: "sparks",
-      emblem: "solaris",
-      tagline: "High-energy launch sequence",
-    },
-    voltara: {
-      name: "Voltara",
-      role: "Identity Guide",
-      power: "Arc Field",
-      effect: "pulse",
-      emblem: "voltara",
-      tagline: "Precision under pressure",
-    },
-    chronox: {
-      name: "Chronox",
-      role: "Timeline Guide",
-      power: "Temporal Flux",
-      effect: "orbit",
-      emblem: "chronox",
-      tagline: "Tracking every milestone",
-    },
-    helix: {
-      name: "Helix",
-      role: "Experience Guide",
-      power: "Kinetic Link",
-      effect: "bolts",
-      emblem: "helix",
-      tagline: "Systems built in motion",
-    },
-    vulcanix: {
-      name: "Vulcanix",
-      role: "Build Guide",
-      power: "Plasma Craft",
-      effect: "burst",
-      emblem: "vulcanix",
-      tagline: "Forging scalable code",
-    },
-    prismara: {
-      name: "Prismara",
-      role: "Arsenal Guide",
-      power: "Spectrum Shift",
-      effect: "matrix",
-      emblem: "prismara",
-      tagline: "Full-spectrum engineering stack",
-    },
-    astraea: {
-      name: "Astraea",
-      role: "Honors Guide",
-      power: "Starfall Crest",
-      effect: "sparks",
-      emblem: "astraea",
-      tagline: "Proven in competition",
-    },
-    cipheron: {
-      name: "Cipheron",
-      role: "Vault Guide",
-      power: "Quantum Seal",
-      effect: "shield",
-      emblem: "cipheron",
-      tagline: "Verified credentials",
-    },
-    polyvox: {
-      name: "Polyvox",
-      role: "Signal Guide",
-      power: "Resonance Wave",
-      effect: "aurora",
-      emblem: "polyvox",
-      tagline: "Bridging worlds & languages",
-    },
-    beacon: {
-      name: "Beacon",
-      role: "Comms Guide",
-      power: "Signal Flare",
-      effect: "pulse",
-      emblem: "beacon",
-      tagline: "Open channel for collaboration",
-    },
-    // Guides for future-ready hidden sections
-    scribe: {
-      name: "Scribe-X",
-      role: "Journal Guide",
-      power: "Ink Nova",
-      effect: "aurora",
-      emblem: "scribe",
-      tagline: "Notes from the lab",
-    },
-    vault: {
-      name: "Keystone",
-      role: "Archive Guide",
-      power: "Prism Vault",
-      effect: "shield",
-      emblem: "vault",
-      tagline: "Visual credential showcase",
-    },
-    titan: {
-      name: "Apex Nine",
-      role: "Arena Guide",
-      power: "Shockwave",
-      effect: "burst",
-      emblem: "titan",
-      tagline: "Built for hackathon sprints",
-    },
-    oracle: {
-      name: "Lumis",
-      role: "Voice Guide",
-      power: "Echo Mirror",
-      effect: "orbit",
-      emblem: "oracle",
-      tagline: "Words from collaborators",
-    },
-    metric: {
-      name: "Vector-7",
-      role: "Telemetry Guide",
-      power: "Data Stream",
-      effect: "matrix",
-      emblem: "metric",
-      tagline: "Live engineering metrics",
-    },
-    reel: {
-      name: "Kinetix",
-      role: "Cinema Guide",
-      power: "Frame Shift",
-      effect: "bolts",
-      emblem: "reel",
-      tagline: "Demos & walkthroughs",
+      name: "Amber Rose",
+      from: "#d97706",
+      to: "#e11d48",
+      glow: "rgba(217, 119, 6, 0.32)",
     },
   },
 
   /**
    * Ordered list of portfolio sections.
-   * Reorder, toggle `visible`, or add new sections — everything updates automatically.
    */
   sections: [
     /* ----------------------------------------------------------------------
@@ -252,28 +114,28 @@ window.PORTFOLIO_DATA = {
       navLabel: "Home",
       type: "hero",
       theme: "crimson",
-      heroGuide: "solaris",
+      silhouette: "sentinel",
       visible: true,
       items: [
         {
-          kicker: "Issue #01 • Origin Story",
+          kicker: "B.Tech Information Technology",
           name: "Vignesh Sakthivel",
           role: "Software Developer | Java | Cloud | AI/ML",
           location: "Tiruppur, Tamil Nadu, India",
           summary:
-            "Building database-driven, efficient, and scalable software across Java, Cloud, DSA, and AI/ML.",
+            "IT undergraduate focused on building database-driven, efficient, and scalable software across Java, DSA, AWS, and AI/ML.",
           primaryAction: {
             label: "View Resume",
             url: "assets/Resume_Vignesh_Sakthivel.pdf",
             icon: "download",
           },
           secondaryAction: {
-            label: "Explore Projects",
+            label: "View Projects",
             url: "#projects",
             icon: "arrowDown",
           },
           highlights: [
-            { label: "CGPA", value: "9.11 / 10" },
+            { label: "CGPA", value: "9.11/10" },
             { label: "LeetCode", value: "500+" },
             { label: "GeeksforGeeks", value: "700+" },
           ],
@@ -309,21 +171,21 @@ window.PORTFOLIO_DATA = {
     {
       id: "about",
       navLabel: "About",
-      kicker: "Issue #02 • Profile",
-      title: "About Me",
-      subtitle: "Engineering mindset & core mission",
+      kicker: "01 • Profile",
+      title: "About",
+      subtitle: "Engineering focus, academic foundation, and software principles",
       type: "text",
       theme: "cobalt",
-      heroGuide: "voltara",
+      silhouette: "architect",
       visible: true,
       items: [
         {
-          heading: "The Developer Behind the Code",
+          heading: "Engineering Summary",
           body: "IT undergraduate with hands-on experience in Java, DSA, AWS and AI/ML, building database-driven, efficient and scalable software.",
           tags: ["Java", "DSA", "AWS", "AI/ML", "Data Science"],
           meta: [
             { label: "Location", value: "Tiruppur, Tamil Nadu, India" },
-            { label: "Degree", value: "B.Tech IT (Honors in Data Science)" },
+            { label: "Program", value: "B.Tech IT (Honors in Data Science)" },
             { label: "Institution", value: "Kongu Engineering College" },
           ],
         },
@@ -336,19 +198,19 @@ window.PORTFOLIO_DATA = {
     {
       id: "education",
       navLabel: "Education",
-      kicker: "Issue #03 • Training Arc",
+      kicker: "02 • Academics",
       title: "Education",
-      subtitle: "Academic foundation and specialization",
+      subtitle: "Academic progression and honors specialization",
       type: "timeline",
       theme: "emerald",
-      heroGuide: "chronox",
+      silhouette: "monolith",
       visible: true,
       items: [
         {
           title: "B.Tech Information Technology (Honors in Data Science)",
           organization: "Kongu Engineering College",
           period: "2024 – 2028",
-          badge: "CGPA 9.11 / 10",
+          badge: "CGPA 9.11/10",
           description:
             "Pursuing B.Tech IT with Honors in Data Science. Current semester GPA: 8.58.",
           tags: ["CGPA 9.11/10", "Current Semester GPA 8.58", "Honors in Data Science"],
@@ -370,19 +232,19 @@ window.PORTFOLIO_DATA = {
     {
       id: "internships",
       navLabel: "Experience",
-      kicker: "Issue #04 • Field Missions",
+      kicker: "03 • Experience",
       title: "Internships",
-      subtitle: "Hands-on industry and research experience",
+      subtitle: "Applied software engineering, cloud automation, and AI/ML",
       type: "timeline",
       theme: "gold",
-      heroGuide: "helix",
+      silhouette: "striker",
       visible: true,
       items: [
         {
           title: "AI and ML Intern",
           organization: "Indian Institute of Computing and Technology",
           period: "Dec 2026 – Present",
-          badge: "Active",
+          badge: "Present",
           description:
             "Working across Python, Data Science, Neural Networks, and Cybersecurity.",
           tags: ["Python", "Data Science", "Neural Networks", "Cybersecurity"],
@@ -405,12 +267,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "projects",
       navLabel: "Projects",
-      kicker: "Issue #05 • Featured Builds",
+      kicker: "04 • Selected Work",
       title: "Projects",
-      subtitle: "Interactive builds — filter by technology stack",
+      subtitle: "Database-driven applications, analysis tools, and core data structures",
       type: "cards",
       theme: "crimson",
-      heroGuide: "vulcanix",
+      silhouette: "guardian",
       visible: true,
       layoutOptions: {
         enableFilters: true,
@@ -424,10 +286,10 @@ window.PORTFOLIO_DATA = {
           description:
             "Console-based management application built with Java, JDBC, and MySQL following the DAO CRUD pattern.",
           tags: ["Java", "JDBC", "MySQL", "DAO"],
-          highlight: "Console App",
+          highlight: "Backend",
           links: [
             {
-              label: "GitHub Repo",
+              label: "View Repository",
               url: "https://github.com/Vigneshsakthivel07/UMS-Console",
               icon: "github",
             },
@@ -436,13 +298,13 @@ window.PORTFOLIO_DATA = {
         {
           title: "Query Bomb Detector",
           date: "Dec 2026",
-          subtitle: "SQL Analysis Tool",
+          subtitle: "SQL Performance Analysis",
           description: "Finds risky, resource-heavy SQL queries before they impact performance.",
           tags: ["SQL", "Analysis", "Performance"],
-          highlight: "Analyzer",
+          highlight: "Tooling",
           links: [
             {
-              label: "GitHub Repo",
+              label: "View Repository",
               url: "https://github.com/Vigneshsakthivel07/Query-Bomb-Detector",
               icon: "github",
             },
@@ -455,10 +317,10 @@ window.PORTFOLIO_DATA = {
           description:
             "LRU cache implementation achieving O(1) average time complexity using hashing and a doubly linked list.",
           tags: ["DSA", "Hashing", "Doubly Linked List", "O(1)"],
-          highlight: "Core DSA",
+          highlight: "Algorithms",
           links: [
             {
-              label: "GitHub Repo",
+              label: "View Repository",
               url: "https://github.com/Vigneshsakthivel07/LRU-Cache-Management",
               icon: "github",
             },
@@ -471,10 +333,10 @@ window.PORTFOLIO_DATA = {
           description:
             "Inventory and billing management application developed with Java Swing, JDBC, and MySQL.",
           tags: ["Java Swing", "JDBC", "MySQL", "Desktop"],
-          highlight: "Swing GUI",
+          highlight: "Application",
           links: [
             {
-              label: "GitHub Repo",
+              label: "View Repository",
               url: "https://github.com/Vigneshsakthivel07/Giftshop-Management",
               icon: "github",
             },
@@ -489,12 +351,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "skills",
       navLabel: "Skills",
-      kicker: "Issue #06 • Power Arsenal",
-      title: "Skills & Tech Stack",
-      subtitle: "Core languages, frameworks, databases, tools, and domains",
+      kicker: "05 • Technical Stack",
+      title: "Skills & Technologies",
+      subtitle: "Languages, frameworks, databases, cloud tools, and core domains",
       type: "badges",
       theme: "cobalt",
-      heroGuide: "prismara",
+      silhouette: "architect",
       visible: true,
       items: [
         { label: "Java", category: "Languages" },
@@ -532,12 +394,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "achievements",
       navLabel: "Achievements",
-      kicker: "Issue #07 • Hall of Triumphs",
+      kicker: "06 • Highlights",
       title: "Achievements",
-      subtitle: "Competitions, recognitions, and milestones",
+      subtitle: "Hackathons, recognitions, and campus milestones",
       type: "cards",
       theme: "gold",
-      heroGuide: "astraea",
+      silhouette: "sentinel",
       visible: true,
       layoutOptions: {
         enableFilters: false,
@@ -582,12 +444,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "certifications",
       navLabel: "Certs",
-      kicker: "Issue #08 • Verified Seals",
+      kicker: "07 • Credentials",
       title: "Certifications",
-      subtitle: "Official credentials and completed coursework",
+      subtitle: "Industry-recognized certifications and technical coursework",
       type: "cards",
       theme: "emerald",
-      heroGuide: "cipheron",
+      silhouette: "monolith",
       visible: true,
       layoutOptions: {
         enableFilters: false,
@@ -618,12 +480,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "languages",
       navLabel: "Languages",
-      kicker: "Issue #09 • Communication",
+      kicker: "08 • Communication",
       title: "Languages",
       subtitle: "Read and write proficiency",
       type: "badges",
       theme: "cobalt",
-      heroGuide: "polyvox",
+      silhouette: "none",
       visible: true,
       items: [
         { label: "English", value: "Read & Write" },
@@ -638,12 +500,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "profiles",
       navLabel: "Profiles",
-      kicker: "Issue #10 • Command Links",
-      title: "Coding & Social Profiles",
-      subtitle: "Connect, review code, or inspect problem-solving streaks",
+      kicker: "09 • Platforms",
+      title: "Developer Profiles",
+      subtitle: "Source code, competitive programming, and professional network",
       type: "links",
       theme: "crimson",
-      heroGuide: "solaris",
+      silhouette: "striker",
       visible: true,
       items: [
         {
@@ -687,19 +549,19 @@ window.PORTFOLIO_DATA = {
     {
       id: "contact",
       navLabel: "Contact",
-      kicker: "Issue #11 • Signal Beacon",
-      title: "Get In Touch",
-      subtitle: "Direct channels for roles, internships, and collaborations",
+      kicker: "10 • Connect",
+      title: "Contact",
+      subtitle: "Reach out for internships, software roles, and collaborations",
       type: "contact",
       theme: "gold",
-      heroGuide: "beacon",
+      silhouette: "guardian",
       visible: true,
       items: [
         {
           email: "vigneshsakthivel004@gmail.com",
           phone: "+91 7010797382",
           location: "Tiruppur, Tamil Nadu, India",
-          availabilityNote: "Send a message directly via email or reach out on LinkedIn.",
+          availabilityNote: "Direct email or LinkedIn messages receive the fastest response.",
         },
       ],
     },
@@ -710,12 +572,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "blog",
       navLabel: "Blog",
-      kicker: "Future Issue • Journal",
+      kicker: "Articles",
       title: "Blog & Write-Ups",
       subtitle: "Technical articles, lessons learned, and project deep dives",
       type: "cards",
       theme: "cobalt",
-      heroGuide: "scribe",
+      silhouette: "architect",
       visible: false,
       layoutOptions: { enableFilters: true, initialCount: 6 },
       items: [],
@@ -723,36 +585,36 @@ window.PORTFOLIO_DATA = {
     {
       id: "certificates-gallery",
       navLabel: "Cert Gallery",
-      kicker: "Future Issue • Vault",
+      kicker: "Archive",
       title: "Certificates Gallery",
-      subtitle: "Visual archive of earned certificates and badges",
+      subtitle: "Visual archive of earned certificates and credentials",
       type: "gallery",
       theme: "emerald",
-      heroGuide: "vault",
+      silhouette: "monolith",
       visible: false,
       items: [],
     },
     {
       id: "hackathons",
       navLabel: "Hackathons",
-      kicker: "Future Issue • Arena",
+      kicker: "Competitions",
       title: "Hackathons",
       subtitle: "Sprint builds, team challenges, and demo days",
       type: "timeline",
       theme: "crimson",
-      heroGuide: "titan",
+      silhouette: "striker",
       visible: false,
       items: [],
     },
     {
       id: "testimonials",
       navLabel: "Testimonials",
-      kicker: "Future Issue • Voices",
+      kicker: "Endorsements",
       title: "Testimonials",
       subtitle: "Feedback from mentors, teammates, and collaborators",
       type: "cards",
       theme: "gold",
-      heroGuide: "oracle",
+      silhouette: "none",
       visible: false,
       layoutOptions: { enableFilters: false, initialCount: 6, columns: 2 },
       items: [],
@@ -760,24 +622,24 @@ window.PORTFOLIO_DATA = {
     {
       id: "coding-stats",
       navLabel: "Stats",
-      kicker: "Future Issue • Telemetry",
+      kicker: "Metrics",
       title: "Coding Stats",
       subtitle: "Problem-solving milestones and platform analytics",
       type: "badges",
       theme: "emerald",
-      heroGuide: "metric",
+      silhouette: "none",
       visible: false,
       items: [],
     },
     {
       id: "videos",
       navLabel: "Videos",
-      kicker: "Future Issue • Cinema",
+      kicker: "Demos",
       title: "Demo Videos",
       subtitle: "Project walkthroughs, talks, and screen recordings",
       type: "gallery",
       theme: "crimson",
-      heroGuide: "reel",
+      silhouette: "guardian",
       visible: false,
       items: [],
     },
